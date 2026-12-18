@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170d12">
+<title>Näher – Fragen für zwei</title>
+<style>@font-face{font-family:'Sora';src:url(fonts/Sora.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:'Inter';src:url(fonts/Inter.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
+<style>
+:root{color-scheme:dark;--bg:#170d12;--ink:#fbe9dc;--mute:#bfa9a6;--line:#33222a;--card:#22141b;--rose:#ff4f6d;--gold:#f4b740}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,.big{font-family:Sora,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}
+[hidden]{display:none!important}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 110px);display:flex;flex-direction:column;gap:24px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+
+.hero{position:relative;height:250px}
+.hero h1{font-size:56px;position:absolute;left:0;bottom:0;z-index:5;text-shadow:0 4px 18px #000c}
+.mini{position:absolute;width:132px;height:184px;border-radius:20px;padding:14px;font:800 15px/1.15 Sora,sans-serif;box-shadow:0 16px 34px #000a;display:flex;flex-direction:column;justify-content:space-between;background-image:repeating-linear-gradient(45deg,#ffffff16 0 8px,transparent 8px 16px)}
+.mini em{font-style:normal;font-size:44px;align-self:center}
+.m1{background-color:#7bdff2;color:#170d12;right:190px;top:26px;transform:rotate(-11deg)}
+.m2{background-color:#6a4c93;color:var(--ink);right:96px;top:4px;transform:rotate(-2deg)}
+.m3{background-color:var(--rose);color:#fff;right:0;top:30px;transform:rotate(9deg)}
+.rules{background:var(--card);border-radius:18px;padding:14px 16px;margin:0;font-weight:600}
+.rules b{color:var(--gold)}
+
+section h2{font-size:22px;margin-bottom:12px}
+.names{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.names span{font:800 22px Sora,sans-serif;color:var(--rose)}
+.in{width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.in:focus{border-color:var(--gold);outline:none}
+.btn{height:52px;border:0;border-radius:14px;padding:0 18px;font-weight:800;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.rose{background:var(--rose);color:#fff}
+
+.daily{background:var(--gold);color:#170d12;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.daily small{font-weight:800;font-size:13px;opacity:.75}
+.daily p{margin:0;font:700 21px/1.2 Sora,sans-serif}
+
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pack{position:relative;text-align:left;border:3px solid transparent;border-radius:18px;padding:14px;min-height:118px;background:var(--c);color:var(--f);display:flex;flex-direction:column;justify-content:space-between;gap:8px;opacity:.5;transition:opacity .15s}
+.pack.on{opacity:1;border-color:var(--ink)}
+.pack b{font:800 18px/1.1 Sora,sans-serif;padding-right:40px}
+.pack i{font-style:normal;font-size:13px;font-weight:600;opacity:.9}
+.tag{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:#170d12;color:var(--gold);border-radius:8px;padding:2px 7px}
+.check{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#170d12;color:#fff;display:grid;place-items:center;font-size:14px}
+
+.set{background:var(--card);border-radius:18px;padding:4px 16px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.opt span small{display:block;color:var(--mute)}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;flex:none}
+.seg button{border:0;background:none;border-radius:10px;min-width:46px;height:38px;font-weight:800;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.favs{background:var(--card);border-radius:18px;padding:6px 16px}
+.favs summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}
+.favs ol{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.favs li button{border:0;background:none;color:var(--mute);font-size:13px;padding:0 0 0 6px;text-decoration:underline}
+
+.go{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,var(--bg) 35%);z-index:10}
+.go button{display:block;width:100%;max-width:488px;margin:0 auto;height:62px;border:0;border-radius:18px;background:var(--rose);color:#fff;font:800 21px Sora,sans-serif}
+.go button:disabled{background:var(--line);color:var(--mute)}
+
+/* Spiel */
+.play{position:fixed;inset:0;background:var(--c,#170d12);color:var(--f,#fbe9dc);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 16px);transition:background .35s,color .35s;overflow-y:auto}
+.bar,.stage,.foot,.sb{max-width:640px;width:100%;margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ico{width:46px;height:46px;border-radius:50%;border:0;background:#0002;color:inherit;font-size:22px;line-height:1;flex:none}
+.lbl{font-weight:800;font-size:15px;background:#0002;border-radius:99px;padding:8px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-weight:800;font-size:14px;min-width:46px;text-align:right}
+.sb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.pl{background:#0003;border-radius:14px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;border:2px solid transparent;transition:border-color .2s}
+.pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl b{font:800 20px Sora,sans-serif;font-variant-numeric:tabular-nums;flex:none}
+.pl.on{border-color:currentColor}
+.pl.bump b{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.5)}}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 4px}
+.turn{font-weight:800;font-size:15px;opacity:.85;margin-bottom:14px}
+.badge{display:inline-block;background:var(--gold);color:#170d12;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800;margin:0 6px 6px 0}
+.stage .big{font-size:clamp(27px,7.4vw,42px);overflow-wrap:break-word;white-space:pre-line}
+.stage .sub{margin-top:16px;font-weight:600;font-size:17px;opacity:.88;white-space:pre-line}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acts button{min-height:50px;border-radius:16px;padding:0 18px;font:800 16px Inter,sans-serif;border:2px solid currentColor;background:transparent;color:inherit;font-variant-numeric:tabular-nums}
+.acts button.solid{background:var(--f,#fbe9dc);color:var(--c,#170d12);border-color:var(--f,#fbe9dc)}
+.acts button[aria-pressed=true]{background:var(--f);color:var(--c)}
+.acts .favb{border-style:dashed}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.fc{aspect-ratio:3/4.3;border:0;border-radius:18px;background-color:var(--c);color:var(--f);padding:12px 8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 14px 28px #000a;background-image:repeating-linear-gradient(45deg,#ffffff16 0 8px,transparent 8px 16px);animation:deal .45s cubic-bezier(.2,1.3,.4,1) backwards}
+.fc:nth-child(2){animation-delay:.08s}.fc:nth-child(3){animation-delay:.16s}
+.fc b{font:800 12.5px/1.15 Sora,sans-serif;hyphens:manual}
+.fc em{font:800 46px Sora,sans-serif;font-style:normal;align-self:center;opacity:.9}
+.fc i{font-style:normal;font-weight:800;font-size:15px}
+@keyframes deal{from{transform:translateY(60px) rotate(-8deg);opacity:0}}
+.fate{align-self:center;width:min(62vw,240px);aspect-ratio:3/4.3;border:0;border-radius:22px;background:#2a1240;color:var(--gold);font:800 22px Sora,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 0 3px var(--gold),0 20px 50px #000c;background-image:repeating-linear-gradient(45deg,#f4b74014 0 8px,transparent 8px 16px);animation:wobble 1.6s ease-in-out infinite;margin-top:22px}
+.fate em{font-style:normal;font-size:60px}
+@keyframes wobble{50%{transform:rotate(3deg) scale(1.03)}}
+.flip{animation:flip .45s ease-out}
+@keyframes flip{from{transform:perspective(900px) rotateY(80deg);opacity:.2}}
+.gain{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.gain div{font:800 30px/1.1 Sora,sans-serif;animation:rise .5s ease-out backwards}
+.gain div:nth-child(2){animation-delay:.15s}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+.foot{display:flex;align-items:center;justify-content:space-between;font-weight:700;opacity:.8;gap:10px;min-height:30px}
+
+/* Ende */
+.poster{background:var(--rose);color:#fff;border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:16px}
+.poster .plogo{font:800 15px Sora,sans-serif;display:flex;justify-content:space-between;opacity:.9}
+.poster h1{font-size:38px}
+.final{font:800 64px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.prize{background:#fff;color:#170d12;border-radius:16px;padding:12px 14px;font-weight:800}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.score div{background:#0000002a;border-radius:16px;padding:12px}
+.score b{display:block;font:800 clamp(19px,5.6vw,30px)/1.1 Sora,sans-serif;overflow-wrap:break-word}
+.score small{font-weight:700;font-size:13px;opacity:.9}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bars div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.bars i{display:block;height:12px;border-radius:9px;background:#0003;overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:#fff}
+.poster ol{margin:0;padding-left:20px;font-weight:600}
+
+.shade{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:28px}
+.sheet ul{margin:0;padding-left:20px}
+.price{font:800 34px Sora,sans-serif;color:var(--gold)}
+
+/* Wettkampf */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts button{min-height:64px;border-radius:16px;border:2px solid currentColor;background:#0002;color:inherit;font:800 16px/1.2 Inter,sans-serif;padding:10px;overflow-wrap:anywhere}
+.opts button:active{transform:scale(.97)}
+.opts button:disabled{opacity:.45}
+.stake{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;font-weight:800;font-size:14px;flex-wrap:wrap}
+.stake small{display:block;font-weight:600;opacity:.85}
+.est{display:flex;align-items:center;gap:10px;margin-top:20px}
+.est .in{font:800 28px Sora,sans-serif;height:64px;color:var(--ink);flex:1}
+.est span{font-weight:800}
+.counter{display:block;width:100%;margin-top:20px;min-height:120px;border-radius:24px;border:0;background:var(--f);color:var(--c);font:800 40px Sora,sans-serif}
+.counter b{display:block;font-size:22px;opacity:.8}
+.res{font:800 24px/1.2 Sora,sans-serif;margin-top:16px}
+.streak{margin-top:10px;font-weight:800;background:#0003;border-radius:12px;padding:8px 12px;display:inline-block}
+.duel{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:62vh}
+.half{border-radius:22px;background:#0003;padding:14px;display:flex;flex-direction:column;justify-content:center;transition:opacity .2s}
+.half.top{transform:rotate(180deg)}
+.half.locked{opacity:.35}
+.half .who{font-weight:800;font-size:14px;opacity:.85}
+.half .zq{font:800 20px/1.15 Sora,sans-serif;margin-top:6px}
+.half .opts{margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Näher">
+<meta name="description" content="Das Kartenduell für euren Date-Abend.">
+<meta property="og:title" content="Näher – Fragen für zwei">
+<meta property="og:description" content="Das Kartenduell für euren Date-Abend.">
+<meta property="og:image" content="icons/icon-512.png">
+<style>:root{--pwa-acc:#ff4f6d}
+#pwa{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;gap:14px;align-items:center;
+ background:rgba(20,14,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid #ffffff22;border-radius:22px;
+ padding:14px 14px 14px 18px;font:600 15px/1.35 Inter,system-ui,sans-serif;box-shadow:0 18px 50px #000a}
+#pwa.on{display:flex}#pwa img{width:44px;height:44px;border-radius:12px;flex:none}#pwa p{flex:1;margin:0}#pwa b{font-weight:800}
+#pwa .go{flex:none;border:0;border-radius:14px;padding:11px 16px;font:800 15px Inter,system-ui,sans-serif;background:var(--pwa-acc);color:#170d12}
+#pwa .x{flex:none;border:0;background:none;color:#fff9;font-size:24px;line-height:1;padding:4px 6px}
+.pwa-foot{text-align:center;font:600 13px Inter,system-ui,sans-serif;opacity:.55;padding:28px 0 calc(30px + env(safe-area-inset-bottom))}
+.pwa-foot a{color:inherit}
+</style>
+</head>
+<body>
+
+<main class="app" id="home" hidden>
+  <div class="hero" aria-hidden="true">
+    <div class="mini m1">Was wäre wenn<em>?</em><span>+1 ♥</span></div>
+    <div class="mini m2">Geständnisse<em>?</em><span>+3 ♥</span></div>
+    <div class="mini m3">Spicy<em>?</em><span>+3 ♥</span></div>
+    <h1>Näher</h1>
+  </div>
+  <p class="rules">Das Kartenduell für zwei. Abwechselnd zieht ihr <b>eine von drei verdeckten Karten</b>: Blitz-Quiz gegeneinander, Schätzen, Lügendetektor, Überbieten, Kennst du mich? und echte Fragen. <b>Wer falsch liegt, verliert Herzen.</b> Drei Siege in Folge geben Bonus. Wer am Ende vorne liegt, <b>hat einen Wunsch frei</b>.</p>
+
+  <section>
+    <h2>Wer spielt?</h2>
+    <div class="names">
+      <input class="in" id="nA" maxlength="14" placeholder="Dein Name" autocomplete="off" aria-label="Dein Name">
+      <span aria-hidden="true">&amp;</span>
+      <input class="in" id="nB" maxlength="14" placeholder="Dein Schatz" autocomplete="off" aria-label="Name deines Partners">
+    </div>
+  </section>
+
+  <div class="daily">
+    <small>Frage des Tages</small>
+    <p id="daily"></p>
+  </div>
+
+  <section>
+    <h2>Kategorien</h2>
+    <div class="packs" id="packs"></div>
+  </section>
+
+  <section>
+    <div class="set">
+      <div class="opt"><span>Spiellänge<small>Züge insgesamt</small></span><div class="seg" id="len"></div></div>
+    </div>
+  </section>
+
+  <details class="favs" id="favBox" hidden>
+    <summary id="favSum"></summary>
+    <ol id="favList"></ol>
+  </details>
+
+  <div class="go"><button id="start" disabled>Duell starten</button></div>
+</main>
+
+<div class="play" id="play" hidden>
+  <div class="bar">
+    <button class="ico" id="quit" aria-label="Spiel beenden">×</button>
+    <span class="lbl" id="lbl"></span>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="sb" id="sb"></div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+  <div class="foot"><span id="heat"></span><span id="jk"></span></div>
+</div>
+
+<main class="app" id="end" hidden>
+  <div class="poster">
+    <div class="plogo"><span>Näher</span><span id="pdate"></span></div>
+    <h1 id="endTitle"></h1>
+    <div class="final" id="final"></div>
+    <div class="prize" id="prize"></div>
+    <div class="score" id="score"></div>
+    <div class="bars" id="bars"></div>
+    <div id="endFavs"></div>
+  </div>
+  <p class="small mute" style="margin:0">Screenshot machen und als Erinnerung behalten oder posten.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="btn rose" id="again">Revanche</button>
+    <button class="btn ghost" id="toHome">Zurück zum Start</button>
+  </div>
+</main>
+
+<div class="shade" id="pro" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="proT">
+    <h2 id="proT">Näher Pro</h2>
+    <ul>
+      <li>6 weitere Kategorien: Geständnisse, Abenteuer, Geld &amp; Leben, Wir damals, Zukunft, Spicy</li>
+      <li>Jeden Monat neue Karten</li>
+      <li>Keine Werbung</li>
+    </ul>
+    <div class="price">3,99 € <small class="mute" style="font:600 15px Inter">einmalig</small></div>
+    <button class="btn rose" id="unlock">Freischalten (Vorschau)</button>
+    <button class="btn ghost" id="proClose">Später</button>
+    <p class="small mute" style="margin:0">Vorschau: Hier ist noch kein echter Kauf eingebaut.</p>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- Karten ----------
+   {a} liest vor bzw. fragt, {b} ist am Zug und antwortet.
+   Präfixe: "C:" Challenge · "T60:" Timer · "V:" Wer von uns? · "K:" Wie gut kennst du mich?
+            "S:" Gleichzeitig antworten · "R20:" Schnellrunde mit Timer
+   pts = Herzen pro Karte (mutiger = mehr) */
+const PACKS=[
+ {id:'quiz',name:'Blitz-Quiz',desc:'Wer drückt zuerst richtig?',c:'#3a86ff',f:'#fff',pts:2,cards:[
+  'Z:Wie viele Beine hat eine Spinne?|8|6|10|12',
+  'Z:Welcher Planet ist der Sonne am nächsten?|Merkur|Venus|Mars|Erde',
+  'Z:Wie viele Minuten dauert ein Fußballspiel ohne Nachspielzeit?|90|80|100|120',
+  'Z:Was ist die Hauptstadt von Australien?|Canberra|Sydney|Melbourne|Perth',
+  'Z:Welches ist das größte Tier der Welt?|Blauwal|Elefant|Pottwal|Giraffe',
+  'Z:Aus welchem Land kommt die Pizza?|Italien|Spanien|Griechenland|Frankreich',
+  'Z:Wie viele Saiten hat eine normale Gitarre?|6|4|5|8',
+  'Z:Welche Farbe entsteht aus Blau und Gelb?|Grün|Lila|Orange|Braun',
+  'Z:Welcher Fluss ist in Deutschland am längsten?|Rhein|Elbe|Donau|Main',
+  'Z:Wie viele Tage hat ein Schaltjahr?|366|365|364|367',
+  'Z:Wie viele Spieler einer Fußballmannschaft stehen auf dem Feld?|11|10|9|12',
+  'Z:Was ist H₂O?|Wasser|Sauerstoff|Salz|Wasserstoff',
+  'Z:Welches Säugetier legt Eier?|Schnabeltier|Fledermaus|Delfin|Igel',
+  'Z:Wie viele Herzen hat ein Oktopus?|3|1|2|4',
+  'Z:Welches ist das kleinste Bundesland?|Bremen|Saarland|Hamburg|Berlin',
+  'Z:Wer malte die Mona Lisa?|Leonardo da Vinci|Michelangelo|Picasso|Van Gogh',
+  'Z:Wie viele Ecken hat ein Würfel?|8|6|12|4',
+  'Z:Welche Sprache spricht man in Brasilien?|Portugiesisch|Spanisch|Brasilianisch|Englisch',
+  'Z:Welcher Ozean ist der größte?|Pazifik|Atlantik|Indischer Ozean|Nordpolarmeer',
+  'Z:Wie viele Zähne hat ein Erwachsener normalerweise?|32|28|30|36',
+  'Z:Welche Zahl ist eine Primzahl?|13|15|21|27',
+  'Z:Wie viele Sekunden hat eine Stunde?|3600|360|6000|1800',
+  'Z:Welches Gas nehmen Pflanzen für die Fotosynthese auf?|Kohlendioxid|Sauerstoff|Stickstoff|Helium',
+  'Z:Wie heißt der höchste Berg der Welt?|Mount Everest|K2|Kilimandscharo|Mont Blanc',
+  'Z:Wie viele Bundesländer hat Deutschland?|16|15|14|17',
+  'Z:Aus wie vielen Karten besteht ein Skatblatt?|32|52|36|24',
+  'Z:Welches Metall ist bei Zimmertemperatur flüssig?|Quecksilber|Blei|Zinn|Aluminium',
+  'Z:Welche Farbe hat ein Smaragd?|Grün|Rot|Blau|Gelb',
+  'Z:Wie viele Planeten hat unser Sonnensystem?|8|9|7|10',
+  'Z:In welchem Land liegt Machu Picchu?|Peru|Mexiko|Chile|Bolivien',
+  'Z:Welches Landtier ist am schnellsten?|Gepard|Löwe|Pferd|Antilope',
+  'Z:Wie viele Minuten hat ein Tag?|1440|1200|1600|2400',
+  'Z:Was ist die Hauptstadt von Kanada?|Ottawa|Toronto|Vancouver|Montreal',
+  'Z:Welches Instrument hat normalerweise 88 Tasten?|Klavier|Akkordeon|Orgel|Xylofon',
+  'Z:Wie heißt die Währung in Japan?|Yen|Won|Yuan|Baht',
+  'Z:Welches ist die größte Wüste ohne Eiswüsten?|Sahara|Gobi|Kalahari|Atacama',
+  'Z:Welcher Vogel kann rückwärts fliegen?|Kolibri|Spatz|Adler|Schwalbe',
+  'Z:Wie viele Knochen hat ein erwachsener Mensch etwa?|206|180|256|312',
+  'Z:Welcher Kontinent ist der größte?|Asien|Afrika|Europa|Australien',
+  'Z:In welchem Jahr fiel die Berliner Mauer?|1989|1990|1987|1991',
+  'Z:Welches Tier ist ein Reptil?|Krokodil|Frosch|Salamander|Wal',
+  'Z:Wie viele Stunden hat eine Woche?|168|144|172|186',
+  'Z:Welches Land hat die Form eines Stiefels?|Italien|Spanien|Chile|Portugal',
+  'Z:Wofür steht „WWW“?|World Wide Web|World Web Wide|Wide World Web|Web World Wide',
+  'Z:Bei welcher Frucht sitzen die Kerne außen?|Erdbeere|Himbeere|Kiwi|Feige',
+  'Z:Wie viele Ringe hat die olympische Flagge?|5|4|6|7',
+  'Z:Welche Farbe hat die Zunge einer Giraffe?|Blauschwarz|Rosa|Rot|Grün',
+  'Z:Wer wurde 2014 Fußball-Weltmeister?|Deutschland|Argentinien|Brasilien|Spanien',
+  'Z:Was ist die Hauptzutat von Guacamole?|Avocado|Tomate|Gurke|Erbse',
+  'Z:Mit wie vielen Figuren startet ein Spieler beim Schach?|16|12|18|20',
+  'Z:Welches Land hat die meisten Einwohner?|Indien|China|USA|Indonesien',
+  'Z:Wie heißt die Hauptstadt von Spanien?|Madrid|Barcelona|Sevilla|Valencia',
+  'Z:Wie viele Seiten hat ein Sechseck?|6|5|7|8',
+  'Z:Welches Organ ist das größte des Menschen?|Haut|Leber|Lunge|Darm',
+  'Z:Welche Farbe hat die Flagge Italiens nicht?|Blau|Grün|Weiß|Rot',
+  'Z:Wie viele Monate haben 31 Tage?|7|6|5|8',
+  'Z:Welcher Planet ist bekannt als der Rote Planet?|Mars|Jupiter|Venus|Saturn',
+  'Z:Wie nennt man ein Baby-Känguru?|Joey|Welpe|Kitz|Fohlen',
+  'Z:Was ist die Hauptstadt von Österreich?|Wien|Salzburg|Graz|Innsbruck',
+  'Z:Welches Tier schläft im Stehen?|Pferd|Hund|Katze|Hase',
+  'Z:Woraus wird Tofu gemacht?|Sojabohnen|Reis|Weizen|Kichererbsen',
+  'Z:Was zeigt die Ampel ganz oben?|Rot|Grün|Gelb|Blau',
+  'Z:Was ist in normaler Cola nicht drin?|Milch|Zucker|Koffein|Kohlensäure',
+  'Z:Welche Stadt nennt man den „Big Apple“?|New York|Los Angeles|Chicago|London'
+ ]},
+ {id:'kennen',name:'Kennst du mich?',desc:'Heimlich tippen, dann raten',c:'#b388ff',f:'#170d12',pts:2,cards:[
+  'M:Was würde {a} als Letztes aufgeben?|Handy|Kaffee|Schokolade|Ausschlafen',
+  'M:Wovor hat {a} am meisten Angst?|Spinnen|Höhe|Dunkelheit|Peinlich sein',
+  'M:Was isst {a} am liebsten um Mitternacht?|Nudeln|Chips|Süßes|Gar nichts',
+  'M:Wohin würde {a} sofort verreisen?|Strand|Großstadt|Berge|Roadtrip',
+  'M:Was nervt {a} am meisten?|Schmatzen|Unpünktlichkeit|Lautes Telefonieren|Langsame Läufer',
+  'M:Welche Superkraft hätte {a} am liebsten?|Fliegen|Gedanken lesen|Teleportieren|Unsichtbar',
+  'M:Was macht {a} als Erstes nach dem Aufwachen?|Handy checken|Kaffee|Snooze drücken|Kuscheln',
+  'M:Welches Date würde {a} wählen?|Zu Hause kochen|Restaurant|Kino|Abenteuer draußen',
+  'M:Was würde {a} mit einer Million Euro zuerst tun?|Reisen|Wohnung kaufen|Sparen|Party',
+  'M:Welches Tier wäre {a}?|Katze|Hund|Faultier|Fuchs',
+  'M:Wie streitet {a} meistens?|Laut|Schweigend|Bis alles geklärt ist|Schnell vergessen',
+  'M:Was ist {a}s geheime Schwäche?|Süßes|Shopping|Serien|Schlafen',
+  'M:Welche Jahreszeit liebt {a} am meisten?|Sommer|Herbst|Winter|Frühling',
+  'M:Wie trinkt {a} Kaffee am liebsten?|Mit Milch|Schwarz|Süß|Gar nicht',
+  'M:Was würde {a} auf eine einsame Insel mitnehmen?|Musik|Ein Buch|Ein Messer|Dich',
+  'M:Welchen Film würde {a} zum fünften Mal schauen?|Komödie|Liebesfilm|Action|Horror',
+  'M:Wie lange braucht {a} morgens im Bad?|Unter 10 Minuten|10 bis 20 Minuten|20 bis 40 Minuten|Ewig',
+  'M:Wann ist {a} am besten gelaunt?|Morgens|Mittags|Abends|Nachts',
+  'M:Was würde {a} nie im Leben essen?|Insekten|Leber|Austern|Sushi',
+  'M:Wie reagiert {a} auf eine Überraschungsparty?|Freut sich riesig|Ist peinlich berührt|Weint vor Rührung|Will sofort heim',
+  'M:Welche Rolle hätte {a} in einem Horrorfilm?|Stirbt zuerst|Überlebt|Ist der Täter|Rennt in den Keller',
+  'M:Was ist {a}s größter Luxus im Alltag?|Ausschlafen|Essen bestellen|Lange duschen|Taxi fahren',
+  'M:Worauf achtet {a} bei Menschen zuerst?|Augen|Lächeln|Hände|Stimme',
+  'M:Wie verbringt {a} am liebsten einen freien Tag?|Auf der Couch|Ausflug|Freunde treffen|Sport',
+  'M:Welches Haustier hätte {a} am liebsten?|Hund|Katze|Gar keins|Etwas Exotisches',
+  'M:Was ist {a}s Lieblingsessen?|Pizza|Pasta|Burger|Asiatisch',
+  'M:Wie lange hält {a} ohne Handy aus?|Eine Stunde|Einen Tag|Eine Woche|Locker länger',
+  'M:Was singt {a} unter der Dusche?|Pop|Rap|Schlager|Gar nichts',
+  'M:Was mag {a} an sich selbst am meisten?|Humor|Ehrlichkeit|Ehrgeiz|Herz',
+  'M:Was macht {a} zuerst bei einer Zombie-Apokalypse?|Vorräte sammeln|Dich holen|Verstecken|Kämpfen',
+  'M:Wie entschuldigt sich {a} am liebsten?|Mit Worten|Mit Essen|Mit einer Umarmung|Eher gar nicht',
+  'M:Was wäre {a}s Traumjob?|Was Kreatives|Eigene Firma|Was mit Tieren|Nichts tun und reich sein',
+  'M:Welches Geschenk freut {a} am meisten?|Ein Erlebnis|Selbstgemachtes|Etwas Teures|Essen',
+  'M:Welche Farbe trägt {a} am häufigsten?|Schwarz|Weiß|Blau|Bunt',
+  'M:Wie zeigt {a} am liebsten Liebe?|Mit Worten|Mit Berührung|Mit Zeit|Mit kleinen Gesten',
+  'M:Wann geht {a} an einem freien Tag ins Bett?|Vor 23 Uhr|23 bis 1 Uhr|1 bis 3 Uhr|Nach 3 Uhr',
+  'M:Was rettet {a} zuerst aus einem brennenden Haus?|Handy|Fotos|Haustier|Laptop',
+  'M:Was trinkt {a} abends am liebsten?|Wein|Bier|Cocktail|Tee',
+  'M:Wo würde {a} am liebsten wohnen?|Großstadt|Am Meer|Auf dem Land|Im Ausland',
+  'M:Welche Serie würde {a} sofort nochmal schauen?|Eine Comedy|Ein Krimi|Ein Drama|Eine Reality-Show',
+  'M:Was ist {a} im Urlaub am wichtigsten?|Essen|Strand|Sightseeing|Party',
+  'M:Wie würde {a} ein Wochenende allein verbringen?|Durchschlafen|Freunde treffen|Projekt starten|Serien bingen',
+  'M:Was würde {a} eher tun?|Fallschirmspringen|Tauchen mit Haien|Bungee-Jumping|Nichts davon',
+  'M:Welches Emoji schickt {a} am häufigsten?|😂|❤️|🙈|👍',
+  'M:Wie ist {a} als Beifahrer?|Entspannt|Kommentiert alles|Schläft ein|Macht die Musik'
+ ]},
+ {id:'schaetzen',name:'Schätzen',desc:'Wer liegt näher dran?',c:'#06d6a0',f:'#170d12',pts:2,cards:[
+  'E:Wie hoch ist der Eiffelturm?|330|Meter',
+  'E:In welchem Jahr kam das erste iPhone auf den Markt?|2007|',
+  'E:Wie viele Länder gehören zur EU?|27|Länder',
+  'E:Wie viele Tasten hat ein Klavier?|88|Tasten',
+  'E:Wie weit ist der Mond im Schnitt von der Erde weg (in Tausend km)?|384|Tsd. km',
+  'E:Wie hoch ist die Zugspitze?|2962|Meter',
+  'E:In welchem Jahr landeten zum ersten Mal Menschen auf dem Mond?|1969|',
+  'E:Wie viele Länder sind Mitglied der Vereinten Nationen?|193|Länder',
+  'E:Wie lang ist ein Marathon in Metern?|42195|Meter',
+  'E:In welchem Jahr wurde Google gegründet?|1998|',
+  'E:Wie hoch ist der Mount Everest?|8849|Meter',
+  'E:In welchem Jahr wurde die Berliner Mauer gebaut?|1961|',
+  'E:Wie lang ist der Äquator ungefähr?|40075|km',
+  'E:Wie viele Folgen hat die Serie „Friends“?|236|Folgen',
+  'E:In welchem Jahr kam der erste Harry-Potter-Film ins Kino?|2001|',
+  'E:Wie tief ist der Marianengraben ungefähr?|11000|Meter',
+  'E:Wie lange dauert der Film „Titanic“ (1997)?|194|Minuten',
+  'E:In welchem Jahr wurde WhatsApp gegründet?|2009|',
+  'E:Wie weit ist es Luftlinie von Berlin nach München?|504|km',
+  'E:Wie lang ist ein Fußballfeld nach WM-Norm?|105|Meter',
+  'E:Wie viele Länder grenzen an Deutschland?|9|Länder',
+  'E:In welchem Jahr ging Instagram an den Start?|2010|',
+  'E:Wie viele Sekunden braucht das Sonnenlicht bis zur Erde?|499|Sekunden',
+  'E:Wie viele Einwohner hat Deutschland (in Millionen)?|84|Mio.',
+  'E:Wie viele Einwohner hat Österreich (in Millionen)?|9|Mio.',
+  'E:Wie viele Liter Blut hat ein erwachsener Mensch ungefähr?|5|Liter',
+  'E:Wie alt wurde Albert Einstein?|76|Jahre',
+  'E:Wie viele Kilokalorien hat ein Big Mac ungefähr?|503|kcal',
+  'E:In welchem Jahr erschien der erste Harry-Potter-Band?|1997|',
+  'E:Wie viele Sterne hat die Flagge der USA?|50|Sterne',
+  'E:Wie schnell fliegt ein Passagierflugzeug ungefähr (Reisegeschwindigkeit)?|900|km/h',
+  'E:Wie viele Stunden schläft eine Katze durchschnittlich am Tag?|15|Stunden',
+  'E:Wie viele Menschen leben auf der Erde (in Millionen)?|8200|Mio.',
+  'E:In welchem Jahr kam die erste PlayStation in Europa raus?|1995|',
+  'E:Wie viele Kilometer ist das Autobahnnetz in Deutschland lang (ungefähr)?|13200|km',
+  'E:Wie viele Nachrichten habt ihr euch gestern geschrieben? (Danach im Chat zählen)|?|Nachrichten',
+  'E:Wie viele Fotos von euch beiden sind in {b}s Galerie? (Danach nachschauen)|?|Fotos',
+  'E:Wie viele Tage seid ihr zusammen? (Danach ausrechnen)|?|Tage',
+  'E:Wie viele Schritte ist {a} heute gelaufen? (Danach im Handy nachschauen)|?|Schritte',
+  'E:Wie viel Prozent Akku hat {a}s Handy gerade?|?|%',
+  'E:Wie viele Apps hat {b} auf dem Handy?|?|Apps',
+  'E:Wie viele Minuten war {a} gestern am Handy? (Bildschirmzeit checken)|?|Minuten',
+  'E:Wie viele ungelesene Nachrichten hat {b} gerade?|?|Nachrichten',
+  'E:Wie viele Kontakte hat {a} im Handy?|?|Kontakte',
+  'E:Wie viele Paar Schuhe besitzt {b}? (Danach zählen)|?|Paar'
+ ]},
+ {id:'luegen',name:'Lügen­detektor',desc:'Eine Story ist gelogen',c:'#f15bb5',f:'#fff',pts:2,cards:[
+  'L:Erzähl drei Dinge aus deiner Kindheit.',
+  'L:Erzähl drei Dinge, die du schon mal gegessen hast.',
+  'L:Erzähl drei Orte, an denen du schon warst.',
+  'L:Erzähl drei peinliche Momente aus deinem Leben.',
+  'L:Erzähl drei Dinge, die du über {a} gedacht hast, als ihr euch kennengelernt habt.',
+  'L:Erzähl drei Jobs oder Nebenjobs, die du hattest.',
+  'L:Erzähl drei Promis, die du schon mal live gesehen hast.',
+  'L:Erzähl drei Dinge, die du heute gemacht hast.',
+  'L:Erzähl drei Schwärme aus deiner Schulzeit.',
+  'L:Erzähl drei Verletzungen, die du schon hattest.',
+  'L:Erzähl drei Dinge aus deinem Handy-Suchverlauf.',
+  'L:Erzähl drei Talente, die du hast.',
+  'L:Erzähl drei Ängste, die du hast.',
+  'L:Erzähl drei Lieblingslieder aus deiner Jugend.',
+  'L:Erzähl drei Regeln, die du schon mal gebrochen hast.',
+  'L:Erzähl drei Spitznamen, die du mal hattest.',
+  'L:Erzähl drei Tiere, die du schon gestreichelt hast.',
+  'L:Erzähl drei Dinge, die du als Kind werden wolltest.',
+  'L:Erzähl drei Dinge über deine Familie, die {a} noch nicht weiß.',
+  'L:Erzähl drei Sachen, die du dir heimlich gekauft hast.',
+  'L:Erzähl drei Konzerte oder Festivals, auf denen du warst.',
+  'L:Erzähl drei Dinge, die du über {a} heimlich süß findest.'
+ ]},
+ {id:'bieten',name:'Über­bieten',desc:'Wer traut sich mehr?',c:'#fb5607',f:'#fff',pts:3,cards:[
+  'B:Automarken',
+  'B:Länder in Afrika',
+  'B:Disney-Filme',
+  'B:Hauptstädte in Europa',
+  'B:Obstsorten',
+  'B:Fußballvereine aus Deutschland',
+  'B:Musikinstrumente',
+  'B:Dinge im Badezimmer',
+  'B:Pokémon',
+  'B:Sportarten',
+  'B:Serien auf Netflix',
+  'B:Pizzabeläge',
+  'B:Hunderassen',
+  'B:Marvel-Helden',
+  'B:Gemüsesorten',
+  'B:Süßigkeiten-Marken',
+  'B:Fast-Food-Ketten',
+  'B:Cocktails',
+  'B:Hollywood-Stars',
+  'B:Deutsche Rapper',
+  'B:Städte in Deutschland',
+  'B:Tiere im Zoo',
+  'B:Kosenamen für Verliebte',
+  'B:Gründe, warum {a} toll ist',
+  'B:Dinge, die rot sind',
+  'B:Apps auf deinem Handy',
+  'B:Berufe',
+  'B:Kleidungsstücke',
+  'B:Brettspiele',
+  'B:Inseln',
+  'B:Biermarken',
+  'B:Dinge, die man am Strand findet',
+  'B:Gewürze',
+  'B:Zeichentrickfiguren',
+  'B:Länder mit S',
+  'B:Getränke ohne Alkohol'
+ ]},
+ {id:'leicht',name:'Warm-up',desc:'Zum Reinkommen',c:'#fbe9dc',f:'#170d12',pts:1,cards:[
+  'Was war dein erster Eindruck von mir, ganz ehrlich?',
+  'Welcher Song erinnert dich an uns?',
+  'Was ist meine nervigste Angewohnheit, die du trotzdem süß findest?',
+  'Welches Essen verbindest du mit uns?',
+  'Wenn wir ein Paar in einer Serie wären, welche Serie wäre das?',
+  'Was war das Lustigste, das wir zusammen erlebt haben?',
+  'Welche drei Wörter beschreiben mich am besten?',
+  'Was würdest du an einem komplett freien Tag mit mir machen?',
+  'Was hast du dich am Anfang nicht getraut, mir zu sagen?',
+  'Welches Foto von uns ist dein Lieblingsfoto?',
+  'Was ist das Kleinste, das ich tue, und das dich glücklich macht?',
+  'Was war unser peinlichster Moment zusammen?',
+  'Was kann ich besser als du, auch wenn du es ungern zugibst?',
+  'Wo würdest du gern mal spontan mit mir hinfahren?',
+  'Welche Sache von mir würdest du heimlich gern ausleihen?',
+  'Wann hast du zuletzt an mich gedacht, als ich nicht da war?',
+  'V:Wer von uns hat sich zuerst verliebt?',
+  'V:Wer von uns entschuldigt sich zuerst nach einem Streit?',
+  'V:Wer von uns ist der bessere Koch?',
+  'V:Wer von uns ist romantischer?',
+  'V:Wer von uns braucht morgens länger im Bad?',
+  'V:Wer von uns würde eher den Jahrestag vergessen?',
+  'V:Wer von uns hat den ersten Schritt gemacht?',
+  'V:Wer von uns ist der heimliche Chef in der Beziehung?',
+  'K:Was ist mein Lieblingsessen?',
+  'K:Wer ist mein Promi-Crush?',
+  'K:Welches Wort sage ich viel zu oft?',
+  'K:Was mache ich, wenn ich gestresst bin?',
+  'K:Was war als Kind mein Traumberuf?',
+  'K:Welches Kompliment höre ich am liebsten?',
+  'C:{a} macht {b} drei ehrliche Komplimente, ohne lange zu überlegen.',
+  'C:Beschreibt euch gegenseitig in genau fünf Wörtern. {a} beginnt.',
+  'C:Haltet Händchen bis zur nächsten Karte.',
+  'C:{a} macht nach, wie {b} morgens aufwacht.',
+  'S:Unser Lieblingsessen zusammen?',
+  'S:Welches Tier wären wir als Paar?',
+  'S:Unser Lied?',
+  'S:Ein Wort, das uns beschreibt?',
+  'S:Was machen wir am liebsten am Sonntag?',
+  'C:Mach nach, wie {a} sich freut.',
+  'P:Wir zwei beim Wocheneinkauf'
+ ]},
+ {id:'geschmack',name:'Geschmack',desc:'Filme, Essen, Musik',c:'#ffd166',f:'#170d12',pts:1,cards:[
+  'Welchen Film könntest du immer wieder schauen?',
+  'Welcher Song läuft bei dir gerade in Dauerschleife?',
+  'Was ist dein absolutes Wohlfühlessen?',
+  'Welche Serie würdest du jedem sofort empfehlen?',
+  'Welches Buch, welcher Film oder Podcast hat dich verändert?',
+  'Welcher Ort auf der Welt ist dein Lieblingsort?',
+  'Welche App benutzt du am meisten, und welche ist dir peinlich?',
+  'Was ist dein Lieblingsgeruch?',
+  'Welche Jahreszeit ist die beste, und warum?',
+  'Für welches Konzert würdest du sofort Tickets kaufen?',
+  'Was ist dein Guilty Pleasure?',
+  'Welches Kleidungsstück würdest du nie hergeben?',
+  'Süß oder salzig? Welcher Snack genau?',
+  'Was ist dein Lieblingswort?',
+  'Welcher Creator ist dein heimlicher Favorit?',
+  'Kaffee, Tee oder keins von beiden?',
+  'Welches Spiel liebst du, egal ob Brett oder Konsole?',
+  'Was ist das beste Geschenk, das du je bekommen hast?',
+  'Was trinkst du am liebsten an einem Freitagabend?',
+  'Welcher Film hat dich zuletzt zum Weinen gebracht?',
+  'Welches Essen könntest du jeden Tag essen?',
+  'K:Was ist mein Lieblingsfilm?',
+  'K:Welchen Song würde ich beim Karaoke singen?',
+  'K:Was bestelle ich beim Lieferdienst am häufigsten?',
+  'K:Was ist mein Lieblingssnack?',
+  'K:Welche Jahreszeit mag ich am liebsten?',
+  'S:Unsere Lieblingsserie?',
+  'S:Bester Laden zum Essenbestellen?',
+  'S:Unser Film für einen Regentag?',
+  'V:Wer von uns hat den besseren Musikgeschmack?',
+  'V:Wer von uns isst mehr Süßes?',
+  'R20:Nenne in 20 Sekunden fünf Lieblingssongs von {a}.',
+  'R20:Nenne in 20 Sekunden fünf Gerichte, die {a} liebt.',
+  'P:Deine Lieblingsserie',
+  'C:Mach eine Szene aus dem Lieblingsfilm von {a} nach.'
+ ]},
+ {id:'nachmachen',name:'Nach­machen',desc:'Imitieren und Pantomime',c:'#ff8fab',f:'#170d12',pts:2,cards:[
+  'C:Mach nach, wie {a} morgens aufwacht.',
+  'C:Mach nach, wie {a} reagiert, wenn das Essen zu spät kommt.',
+  'C:Mach nach, wie {a} beim Shoppen ist.',
+  'C:Mach nach, wie {a} telefoniert, wenn Mama anruft.',
+  'C:Mach nach, wie {a} tanzt, wenn keiner hinschaut.',
+  'C:Mach nach, wie {a} guckt, wenn {a} Hunger hat.',
+  'C:Mach nach, wie {a} im Streit argumentiert.',
+  'C:Mach nach, wie {a} Sprachnachrichten aufnimmt.',
+  'C:Mach nach, wie {a} bei einem Horrorfilm reagiert.',
+  'C:Mach nach, wie {a} im Auto singt.',
+  'C:Mach nach, wie {a} ein Selfie macht.',
+  'C:Mach nach, wie {a} krank ist. Volles Drama.',
+  'C:Mach nach, wie {a} lacht.',
+  'C:Imitiere die Stimme von {a}, wenn {a} etwas will.',
+  'C:Mach einen Promi nach. {a} muss raten, wer es ist.',
+  'C:Spiel nach, wie ihr euch kennengelernt habt. {a} spielt mit.',
+  'C:Erzähl von eurem Tag wie ein Nachrichtensprecher.',
+  'C:Mach in 15 Sekunden einen Werbespot für {a}.',
+  'C:Mach nach, wie {a} wäre, wenn {a} eine Katze wäre.',
+  'T20:C:Spiegel-Spiel: {a} bewegt sich 20 Sekunden, du machst alles gleichzeitig nach.',
+  'T30:C:Spielt 30 Sekunden ein erstes Date, bei dem beide extrem nervös sind.',
+  'T30:C:Streitet 30 Sekunden über den Müll, aber wie in einer Telenovela.',
+  'T30:C:Spielt 30 Sekunden euch beide in 50 Jahren.',
+  'P:Ein Pinguin auf Glatteis',
+  'P:Jemand verpasst den Bus',
+  'P:Ein erstes Date, das schiefgeht',
+  'P:Eine Katze sieht eine Gurke',
+  'P:Influencer beim Unboxing',
+  'P:Jemand isst heimlich nachts aus dem Kühlschrank',
+  'P:Opa entdeckt TikTok',
+  'P:Tourist ohne Orientierung',
+  'P:Barista an einem stressigen Morgen',
+  'P:Barfuß auf Lego treten',
+  'P:Ein Dinosaurier macht das Bett',
+  'P:Zum ersten Mal Yoga',
+  'P:Hochzeitstanz, der schiefgeht',
+  'P:Ein Hund sucht seinen Ball',
+  'P:Jemand entdeckt eine Spinne im Bad',
+  'P:Jemand versucht leise nach Hause zu kommen',
+  'P:Ein Model auf dem Laufsteg stolpert'
+ ]},
+ {id:'wwenn',name:'Was wäre wenn',desc:'Gedankenspiele',c:'#7bdff2',f:'#170d12',pts:1,cards:[
+  'Wenn du eine Woche lang jemand anderes sein könntest, wer wäre es?',
+  'Du musst nie wieder arbeiten. Wie sieht dein Dienstag aus?',
+  'Welche Superkraft hättest du gern, und wofür würdest du sie heimlich nutzen?',
+  'Du kannst in jede Zeit reisen. Wohin?',
+  'Du gewinnst eine Million. Was kaufst du als Erstes, ganz ehrlich?',
+  'Zombie-Apokalypse: Welche Rolle hast du in der Gruppe?',
+  'Du darfst nur noch ein Gericht essen, für immer. Welches?',
+  'Welches Tier wärst du, und warum genau dieses?',
+  'Du musst ein Jahr in einem anderen Land leben. Welches?',
+  'Du darfst ein Gesetz einführen. Welches?',
+  'Dein Leben ist ein Film. Welches Genre, und wer spielt dich?',
+  'Du kannst eine Fähigkeit sofort perfekt. Welche?',
+  'Du tauschst einen Tag mit einem Promi. Mit wem?',
+  'Du moderierst eine Talkshow. Wer ist dein erster Gast?',
+  'Du eröffnest einen Laden. Was verkaufst du?',
+  'Du bekommst einen Roboter-Butler. Was macht er zuerst?',
+  'Du darfst einer Person aus der Geschichte eine Frage stellen. Wem, und welche?',
+  'Einsame Insel: Welche drei Dinge nimmst du mit?',
+  'Du musst deinen Vornamen ändern. Welchen nimmst du?',
+  'Du kannst die Gedanken einer einzigen Person lesen. Von wem?',
+  'Du kannst ein Ereignis in deinem Leben noch mal erleben. Welches?',
+  'Du wirst über Nacht berühmt. Wofür?',
+  'Du darfst ein Tier sprechen lassen. Welches?',
+  'Du bist einen Tag lang unsichtbar. Was machst du?',
+  'S:Wohin reisen wir mit einer Zeitmaschine zuerst?',
+  'S:Welches Tier wären wir als Paar?',
+  'V:Wer von uns überlebt eine Zombie-Apokalypse länger?',
+  'V:Wer von uns gewinnt eine Reality-Show?',
+  'V:Wer von uns würde einen Lottogewinn eher verheimlichen?',
+  'K:Welche Superkraft würde ich wählen?',
+  'R20:Nenne in 20 Sekunden fünf Dinge, die du mit einer Million machen würdest.'
+ ]},
+ {id:'kindheit',name:'Kindheit',desc:'Wie ihr mal wart',c:'#a0e7a0',f:'#170d12',pts:1,cards:[
+  'Was war dein Lieblingsspielzeug als Kind?',
+  'Wofür hast du als Kind den größten Ärger bekommen?',
+  'Welches Essen aus deiner Kindheit vermisst du?',
+  'Was war das Peinlichste, das dir in der Schule passiert ist?',
+  'Welche Regel deiner Eltern fandest du unfair, und heute?',
+  'Wer war dein bester Freund in der Grundschule?',
+  'Welcher Lehrer hat dich am meisten geprägt?',
+  'Was hast du als Kind geglaubt, das komplett falsch war?',
+  'Was war dein schönster Geburtstag?',
+  'Welcher Familienurlaub ist dir am meisten im Kopf geblieben?',
+  'Welche Eigenschaft hast du von deiner Mutter oder deinem Vater?',
+  'Was war dein erstes Handy, und was war darauf?',
+  'Wovor hattest du als Kind Angst?',
+  'Wer war dein erster Schwarm in der Schule?',
+  'Welches Familienrezept muss unbedingt weitergegeben werden?',
+  'Was würdest du deinem zehnjährigen Ich sagen?',
+  'Welches Hobby hattest du als Kind, von dem keiner weiß?',
+  'Was war deine schlimmste Frisur?',
+  'Was war dein Lieblingsfach, und was dein Hassfach?',
+  'Welche Serie hast du als Kind geliebt?',
+  'Welche Tradition aus deiner Familie liebst du?',
+  'K:Was wollte ich als Kind werden?',
+  'K:Wie hieß mein erstes Haustier oder Kuscheltier?',
+  'K:Was war mein Lieblingsfach?',
+  'V:Wer von uns war das frechere Kind?',
+  'V:Wer von uns war der größere Streber?',
+  'S:Beste Süßigkeit unserer Kindheit?',
+  'R20:Nenne in 20 Sekunden fünf Süßigkeiten aus deiner Kindheit.',
+  'C:{b} erzählt die lustigste Geschichte aus der eigenen Kindheit, die {a} noch nicht kennt.',
+  'C:Mach nach, wie deine Mutter oder dein Vater dich früher geweckt hat.',
+  'P:Dein Lieblingsspiel als Kind'
+ ]},
+ {id:'meinung',name:'Hot Takes',desc:'Meinungen, die knallen',c:'#ff9f1c',f:'#170d12',pts:2,cards:[
+  'Bei welcher Meinung sind fast alle anderer Meinung als du?',
+  'Welcher beliebte Film ist total überbewertet?',
+  'Welches Essen finden alle toll, nur du nicht?',
+  'Handy auf dem Tisch beim Essen: okay oder nicht?',
+  'Was ist schlimmer: zu spät oder viel zu früh?',
+  'Welche Alltagsregel findest du komplett sinnlos?',
+  'Ist eine kleine Lüge manchmal besser als die Wahrheit? Ein Beispiel!',
+  'Welcher Trend sollte sofort verschwinden?',
+  'Welcher Beruf wird total unterschätzt?',
+  'Morgenmensch oder Nachtmensch: Wer hat recht?',
+  'Im Streit sofort reden oder erst eine Nacht drüber schlafen?',
+  'Beste und schlimmste Erfindung der letzten 20 Jahre?',
+  'Welche Musik ist peinlich, aber du liebst sie trotzdem?',
+  'Macht Social Media die Welt besser oder schlechter?',
+  'Geschenke: lieber selbst gemacht oder gekauft?',
+  'Welche Kinderserie war eigentlich schlecht?',
+  'Klopapier: Blatt nach vorne oder nach hinten?',
+  'Was macht einen guten Freund aus, in einem Satz?',
+  'Pizza mit Ananas: Verbrechen oder Genie?',
+  'Ab wie vielen Minuten Verspätung ist man wirklich zu spät?',
+  'Welche Sache sollte jeder Mensch einmal im Leben machen?',
+  'V:Wer von uns gewinnt öfter eine Diskussion?',
+  'V:Wer von uns hat den schlechteren Filmgeschmack?',
+  'V:Wer von uns ist sturer?',
+  'S:Bester Film aller Zeiten?',
+  'S:Schlimmstes Essen der Welt?',
+  'T30:C:Debatte! {b} ist für Socken im Bett, {a} dagegen. 30 Sekunden, dann entscheidet ihr, wer besser war.',
+  'T30:C:{b} hat 30 Sekunden, um {a} von etwas völlig Absurdem zu überzeugen.'
+ ]},
+ {id:'tief',name:'Tief',desc:'Fragen, die bleiben',c:'#243b6b',f:'#fbe9dc',pts:3,cards:[
+  'Wann hast du dich mir zum ersten Mal richtig nah gefühlt?',
+  'Was ist etwas, das du an dir selbst noch nicht lieben kannst?',
+  'Wovor hast du in unserer Beziehung am meisten Angst?',
+  'Wann fühlst du dich von mir am meisten geliebt?',
+  'Was brauchst du von mir, wenn es dir schlecht geht, und bekommst es vielleicht nicht immer?',
+  'Was aus deiner Kindheit prägt bis heute, wie du liebst?',
+  'Gibt es etwas, das du mir schon lange sagen willst?',
+  'Wenn du nur eine Erinnerung an uns behalten dürftest, welche wäre es?',
+  'Wann warst du zuletzt richtig stolz auf mich?',
+  'Was hast du durch mich über dich selbst gelernt?',
+  'Was bedeutet Vertrauen für dich, in einem Satz?',
+  'Wofür bist du in unserer Beziehung am dankbarsten?',
+  'Was würdest du deinem jüngeren Ich über die Liebe sagen?',
+  'Wann hast du dich in unserer Beziehung einsam gefühlt?',
+  'Was ist ein Traum, den du noch niemandem erzählt hast?',
+  'Was macht dich verletzlich, und wie kann ich gut damit umgehen?',
+  'Woran merkst du, dass ich dich wirklich verstehe?',
+  'Welcher Streit hat uns am Ende näher gebracht?',
+  'Was möchtest du, dass ich nie vergesse?',
+  'Wie sieht ein perfekter, ganz normaler Dienstag mit mir aus?',
+  'Was hast du aus einer früheren Beziehung gelernt, das dir bei uns hilft?',
+  'Wann hast du gemerkt, dass das mit uns etwas Ernstes ist?',
+  'Was fällt dir schwer, mir zu zeigen?',
+  'Welches Gefühl willst du öfter mit mir haben?',
+  'K:Was ist meine größte Angst?',
+  'K:Was ist mein liebster Moment mit dir?',
+  'T60:C:Schaut euch 60 Sekunden lang in die Augen, ohne zu reden.',
+  'T30:C:Umarmt euch 30 Sekunden lang. Einfach nur festhalten.',
+  'C:Schreibt euch gegenseitig eine kurze Nachricht, die ihr erst morgen früh lesen dürft.',
+  'C:{b}, zähl drei Dinge auf, die {a} in letzter Zeit für dich getan hat.',
+  'S:Unsere größte Stärke als Paar?',
+  'S:Woran sollten wir mehr arbeiten?',
+  'S:Was hat uns am meisten zusammengeschweißt?',
+  'S:Ein Wort für unser erstes Jahr?'
+ ]},
+ {id:'beichte',name:'Geständ­nisse',desc:'Raus damit',c:'#6a4c93',f:'#fbe9dc',pts:3,pro:1,cards:[
+  'Was ist das Peinlichste, das du je in der Öffentlichkeit gemacht hast?',
+  'Welche kleine Lüge erzählst du ständig?',
+  'Was hast du gegoogelt, das niemand sehen darf?',
+  'Wann hast du zuletzt so getan, als hättest du jemanden nicht gesehen?',
+  'Welches Talent hast du, das eigentlich peinlich ist?',
+  'Was war deine schlimmste Ausrede?',
+  'Hast du schon mal etwas geklaut?',
+  'Welche Nachricht ging an die falsche Person?',
+  'Was machst du allein zu Hause, das keiner wissen soll?',
+  'Welchen Fehler hast du nie zugegeben?',
+  'Was war dein peinlichster Versprecher?',
+  'Wobei bist du schon mal richtig erwischt worden?',
+  'Welches Geheimnis hast du noch niemandem erzählt? Nur ein Stichwort.',
+  'Was ist das Kindischste, das du heute noch machst?',
+  'Wann hast du zuletzt geweint, und warum?',
+  'Welchen Promi findest du heimlich gut, obwohl alle ihn peinlich finden?',
+  'Was hast du mir bisher verschwiegen, weil es dir peinlich war?',
+  'Wann hast du dich zuletzt richtig blamiert?',
+  'Was hast du über mich gedacht, aber nie gesagt?',
+  'Was würdest du tun, wenn niemand je davon erfährt?',
+  'V:Wer von uns ist betrunken peinlicher?',
+  'V:Wer von uns lügt besser?',
+  'C:{b} zeigt {a} das peinlichste Foto im Handy.',
+  'C:{b} macht die schlimmste Tanzbewegung, die er oder sie kennt.',
+  'T20:C:{b} imitiert {a} 20 Sekunden lang. {a} darf nicht lachen.'
+ ]},
+ {id:'abenteuer',name:'Aben­teuer',desc:'Reisen und Mut',c:'#2ec4b6',f:'#170d12',pts:2,pro:1,cards:[
+  'Was ist der schönste Ort, an dem du je warst?',
+  'Was war dein schlimmstes Reise-Erlebnis?',
+  'Fallschirm, Tauchen oder Wüste: Welches Abenteuer willst du erleben?',
+  'Strand, Berge oder Stadt?',
+  'Was ist das Mutigste, das du je gemacht hast?',
+  'Rucksack um die Welt oder Luxushotel?',
+  'Was darf auf keiner Reise in deinem Koffer fehlen?',
+  'Was war das seltsamste Essen, das du je probiert hast?',
+  'Roadtrip: Wohin, wer fährt, welche Musik?',
+  'Was steht auf deiner Bucket List ganz oben?',
+  'Wann hast du dich zuletzt richtig lebendig gefühlt?',
+  'Du bekommst morgen einen Flug geschenkt. Wohin?',
+  'Welche Sprache würdest du gern fließend sprechen?',
+  'Was ist das Spontanste, das du je gemacht hast?',
+  'Welche Stadt würdest du gern einmal erkunden, und warum?',
+  'S:Camping oder Hotel?',
+  'S:Unser Traum-Roadtrip: Welches Land?',
+  'V:Wer von uns verläuft sich eher im Urlaub?',
+  'V:Wer von uns packt mehr ein?',
+  'K:Was ist mein Traumreiseziel?',
+  'R20:Nenne in 20 Sekunden fünf Länder, in die du unbedingt willst.',
+  'T60:C:Plant in 60 Sekunden einen Traumurlaub mit nur 500 €.'
+ ]},
+ {id:'leben',name:'Geld & Leben',desc:'Ziele, Jobs, Träume',c:'#c7f464',f:'#170d12',pts:2,pro:1,cards:[
+  'Wofür gibst du zu viel Geld aus?',
+  'Was ist dein Traumjob, egal wie unrealistisch?',
+  'Sparen oder im Moment leben?',
+  'Was war die beste Investition deines Lebens?',
+  'Was würdest du nie für Geld tun?',
+  'Wofür würdest du 100 € ausgeben, ohne nachzudenken?',
+  'Was ist dein größtes Ziel für dieses Jahr?',
+  'Wie sieht für dich ein erfolgreiches Leben aus?',
+  'Welche Gewohnheit würdest du gern ändern?',
+  'Was stresst dich im Alltag am meisten?',
+  'Wer ist dein Vorbild, und warum?',
+  'Worauf bist du in letzter Zeit stolz?',
+  'Was würdest du machen, wenn du keine Angst vorm Scheitern hättest?',
+  'Welcher Rat hat dein Leben verändert?',
+  'Was macht dich an einem schlechten Tag wieder glücklich?',
+  'Wie viel Geld wäre genug, um glücklich zu sein?',
+  'Welche Entscheidung hat dein Leben am meisten verändert?',
+  'V:Wer von uns kann besser mit Geld umgehen?',
+  'V:Wer von uns gründet eher ein Startup?',
+  'K:Wofür gebe ich am meisten Geld aus?',
+  'S:Wofür sollten wir zusammen sparen?',
+  'R20:Nenne in 20 Sekunden fünf Dinge, auf die du stolz bist.'
+ ]},
+ {id:'damals',name:'Wir damals',desc:'Eure Geschichte',c:'#f4b740',f:'#170d12',pts:2,pro:1,cards:[
+  'Erzähl unser erstes Date aus deiner Sicht.',
+  'Was hast du nach unserem ersten Treffen gedacht oder jemandem erzählt?',
+  'Was war unser schönster Urlaub oder Ausflug, und warum?',
+  'Welcher Moment war der romantischste, den wir hatten?',
+  'Wann hast du am meisten über mich gelacht?',
+  'Was war unser erster Streit, und worum ging es eigentlich?',
+  'Welche Nachricht von mir hast du nie gelöscht?',
+  'Wann hast du zum ersten Mal „Ich liebe dich“ gedacht, aber noch nicht gesagt?',
+  'Welche Kleinigkeit aus unserer Anfangszeit vermisst du?',
+  'Wann dachtest du: Mit dieser Person kann ich alles teilen?',
+  'Was war das Verrückteste, das wir je zusammen gemacht haben?',
+  'Welcher Tag mit mir war perfekt, ohne dass etwas Besonderes passiert ist?',
+  'Welches Outfit von mir hast du seit einem bestimmten Tag nie vergessen?',
+  'Wann habe ich dich so richtig überrascht?',
+  'Was haben deine Freunde zuerst über mich gesagt?',
+  'V:Wer von uns war beim ersten Date nervöser?',
+  'V:Wer von uns hat zuerst „Ich liebe dich“ gesagt?',
+  'C:{a} erzählt, wie ihr euch kennengelernt habt, aber aus der Sicht von {b}.',
+  'C:{a} zeigt {b} das älteste Foto von euch beiden im Handy.',
+  'S:Wo war unser erster Kuss?',
+  'S:Unser lustigster Moment bisher?',
+  'S:Unser peinlichster gemeinsamer Moment?',
+  'S:Welcher Tag hat alles verändert?'
+ ]},
+ {id:'zukunft',name:'Zukunft',desc:'Pläne zu zweit',c:'#1f8a80',f:'#fbe9dc',pts:2,pro:1,cards:[
+  'Wo siehst du uns in fünf Jahren, ganz konkret?',
+  'Was willst du unbedingt mit mir erleben, bevor wir alt sind?',
+  'Wie sieht unser Zuhause in zehn Jahren aus?',
+  'Welches Ritual sollten wir als Paar einführen?',
+  'Wie sieht unser perfekter Sonntag mit 70 aus?',
+  'Welche Reise sollen wir als Nächstes planen?',
+  'Was möchtest du, dass wir in einem Jahr anders machen als heute?',
+  'Welche Tradition aus deiner Familie willst du mit mir weiterführen, und welche lieber nicht?',
+  'Für welches gemeinsame Ziel könnten wir dieses Jahr sparen?',
+  'Woran würdest du merken, dass wir als Paar gewachsen sind?',
+  'Was würdest du gern mit mir zusammen lernen?',
+  'Wenn wir ein gemeinsames Projekt starten würden, was wäre es?',
+  'Was ist ein kleines Versprechen, das du mir heute geben kannst?',
+  'V:Wer von uns würde eher allein ins Ausland ziehen?',
+  'V:Wer von uns plant mehr, wer lässt es eher laufen?',
+  'K:Was ist mein Traumreiseziel?',
+  'K:Was würde ich mit 10.000 € sofort machen?',
+  'T60:C:Plant in 60 Sekunden euer nächstes Date: wann, wo, was.',
+  'S:Wohin geht unsere nächste Reise?',
+  'S:Stadt oder Land in zehn Jahren?',
+  'S:Hund, Katze oder keins?',
+  'S:Unser Traumhaus in einem Wort?'
+ ]},
+ {id:'spicy',name:'Spicy',desc:'Nur für euch zwei',c:'#e0293f',f:'#fff',pts:3,pro:1,cards:[
+  'Wann hast du mich zuletzt richtig heiß gefunden, und warum?',
+  'Was ist das Erste an mir, das dich verrückt macht?',
+  'Welche Berührung von mir magst du am meisten?',
+  'An welchem verrückten Ort würdest du mich gern mal küssen?',
+  'Wann wolltest du mich zum ersten Mal küssen?',
+  'Welches Outfit soll ich öfter tragen?',
+  'Gibt es etwas, das du gern mal mit mir ausprobieren würdest, dich aber nie zu fragen getraut hast?',
+  'Was findest du an meiner Stimme attraktiv?',
+  'Wann hast du in der Öffentlichkeit an etwas Unanständiges mit mir gedacht?',
+  'Welcher Kuss von uns war bisher der beste?',
+  'Was soll ich dir öfter ins Ohr flüstern?',
+  'Was ist für dich sexy, das andere vielleicht gar nicht sexy finden?',
+  'Welche Nachricht von mir würde dich mitten am Tag komplett aus dem Konzept bringen?',
+  'Morgens, mittags oder nachts: Wann findest du mich am unwiderstehlichsten?',
+  'Welche meiner Angewohnheiten findest du heimlich anziehend?',
+  'Was war der heißeste Moment, den wir bisher hatten? Nur ein Stichwort.',
+  'Was würdest du machen, wenn wir jetzt zwei Stunden ungestört wären? Keine Details, nur der Plan.',
+  'Beschreib unseren perfekten Abend zu zweit in drei Wörtern.',
+  'V:Wer von uns kann besser küssen?',
+  'V:Wer von uns macht öfter den ersten Schritt?',
+  'V:Wer von uns ist eifersüchtiger?',
+  'K:Welche Farbe hat meine Lieblingsunterwäsche?',
+  'K:Wo werde ich am liebsten geküsst?',
+  'T10:C:Küsst euch zehn Sekunden lang.',
+  'C:{a} flüstert {b} etwas ins Ohr, das {b} rot werden lässt.',
+  'C:{a} gibt {b} einen Kuss an einer Stelle, die {b} aussucht.',
+  'T60:C:{a} gibt {b} eine Minute lang eine Nackenmassage.',
+  'T60:C:{b} flirtet eine Minute lang nur mit Blicken mit {a}. Wer zuerst lacht, verliert.',
+  'C:{a} schreibt {b} jetzt eine Nachricht, die man beim Familienessen besser nicht liest. Abschicken!',
+  'S:Licht an oder aus?',
+  'S:Unser heißester Moment in einem Wort?',
+  'S:Morgens, mittags oder nachts?',
+  'S:Der beste Ort, den wir je ausprobiert haben?',
+  'T30:C:{a} darf {b} 30 Sekunden lang überall küssen, nur nicht auf den Mund.',
+  'C:{b} sucht ein Kleidungsstück aus, das {a} bis zum Ende ausziehen muss. Fast.',
+  'T20:C:Wer zuerst wegschaut, verliert: 20 Sekunden ganz nah, Stirn an Stirn.',
+  'C:Mach nach, wie {a} flirtet.',
+  'P:Verführerischer Blick, aber du musst niesen'
+ ]}
+];
+const FORFEIT=[
+ 'Pfand: Gib {a} einen Kuss.',
+ 'Pfand: 30 Sekunden Massage für {a}.',
+ 'Pfand: Sag {a} drei Dinge, die du an {a} liebst.',
+ 'Pfand: {a} darf dir eine andere Frage stellen.',
+ 'Pfand: Umarme {a}, bis {a} „Stopp“ sagt.',
+ 'Pfand: Übernimm morgen eine Aufgabe, die {a} nervt.'
+];
+const FATE=[
+ {id:'double',h:'Doppelte Punkte!',t:'Deine nächste Karte zählt doppelt.'},
+ {id:'steal',h:'Diebstahl!',t:'Du klaust {o} 2 ♥.'},
+ {id:'gift',h:'Glückspilz!',t:'2 ♥ geschenkt. Einfach so.'},
+ {id:'catch',h:'Aufholjagd!',t:'Wer hinten liegt, bekommt 3 ♥.'},
+ {id:'joker',h:'Joker!',t:'Du darfst einmal kneifen, ohne Strafe.'},
+ {id:'allin',h:'Alles oder nichts!',t:'Nächste Karte: dreifache Punkte. Kneifen kostet 3 ♥.'},
+ {id:'swap',h:'Rollentausch!',t:'Du wählst die Karte, aber {o} muss sie spielen und kassiert.'},
+ {id:'kiss',h:'Kuss-Zoll',t:'Gib {o} einen Kuss oder zahl 1 ♥.',ask:['Kuss gegeben','1 ♥ zahlen']},
+ {id:'praise',h:'Ehrlichkeits-Check',t:'Sag {o}, was du an {o} bewunderst. Sonst kostet es 1 ♥.',ask:['Gesagt','Gekniffen']}
+];
+const PRIZE=['Einen Wunsch frei','Frühstück ans Bett','Zehn Minuten Massage','Das nächste Date planen','Eine Woche die Fernbedienung','Ein Abendessen nach Wahl'];
+const TEMP=['lauwarm','warm','heiß','glühend'];
+
+/* ---------- Zustand ---------- */
+const $=i=>document.getElementById(i);
+const KEY='naeher.v3',SEEN='naeher.seen',COMP=['quiz','kennen','schaetzen','luegen','bieten'];
+let S={screen:'home',a:'',b:'',packs:['quiz','kennen','schaetzen','luegen','bieten','leicht','wwenn','geschmack','kindheit','nachmachen','meinung','tief'],pro:false,len:20,fav:[],
+  t:0,phase:'pick',sc:[0,0],str:[0,0],best:[0,0],sd:0,st:0,stake:0,lock:[0,0],est:[null,null],bid:2,bidder:null,bt:0,cnt:0,left:null,perf:0,jk:[0,0],q:{},offer:[],cur:null,fate:null,mod:{},log:[],gain:[],cd:false,fates:0};
+const save=()=>{try{const {a,b,packs,pro,len,fav}=S;localStorage.setItem(KEY,JSON.stringify({a,b,packs,pro,len,fav,v3:1}))}catch(e){}};
+const load=()=>{try{const L=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('naeher.v2')||localStorage.getItem('naeher.v1'))||{};if(!L.v3&&Array.isArray(L.packs))L.packs=[...new Set([...COMP,...L.packs])];return L}catch(e){return {}}};
+const getSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem(SEEN))||[])}catch(e){return new Set()}};
+function markSeen(t){try{const s=getSeen();s.add(t);localStorage.setItem(SEEN,JSON.stringify([...s].slice(-1200)))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fill=(t,a,b)=>t.replace(/\{a\}/g,a).replace(/\{b\}/g,b);
+const P=id=>PACKS.find(p=>p.id===id);
+const names=()=>[S.a,S.b];
+const me=()=>S.t%2,other=i=>1-i;
+const isFinale=()=>S.t>=S.len-2;
+
+/* ---------- Ton ---------- */
+let ac;
+function beep(f,d,v){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.value=v||.1;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const chime=()=>{beep(523,.12);setTimeout(()=>beep(659,.12),110);setTimeout(()=>beep(784,.25),220)};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+
+/* ---------- Karten ziehen ---------- */
+function queues(){
+  const seen=getSeen(),q={};
+  for(const id of S.packs){
+    const cs=P(id).cards;
+    const fresh=shuffle(cs.filter(c=>!seen.has(c))),old=shuffle(cs.filter(c=>seen.has(c)));
+    q[id]=fresh.concat(old);
+  }
+  return q;
+}
+function draw(id){
+  if(!S.q[id]||!S.q[id].length)S.q[id]=shuffle([...P(id).cards]);
+  return S.q[id].shift();
+}
+function dealOffer(){
+  const target=1+2*(S.t/Math.max(1,S.len-1));
+  let ids=[...S.packs];const pick=[];
+  while(pick.length<3&&ids.length){
+    const w=ids.map(id=>Math.exp(-1.3*Math.pow(P(id).pts-target,2))+.1);
+    let r=Math.random()*w.reduce((x,y)=>x+y,0),k=0;
+    while(k<w.length-1&&(r-=w[k])>0)k++;
+    pick.push(ids[k]);ids.splice(k,1);
+  }
+  while(pick.length<3)pick.push(S.packs[rnd(S.packs.length)]);
+  const comp=S.packs.filter(id=>COMP.includes(id));
+  if(comp.length&&!pick.some(id=>COMP.includes(id))){const free=comp.filter(id=>!pick.includes(id));pick[rnd(3)]=(free.length?free:comp)[rnd((free.length?free:comp).length)]}
+  S.offer=pick.map(id=>({p:id,t:draw(id)}));
+}
+function makeCard(raw,p){
+  const pl=S.mod.swap?other(me()):me();
+  const b=names()[pl],a=names()[other(pl)];
+  let t=raw;const c={raw,p,pl,a,b,pts:P(p).pts,r:null};
+  const m=t.match(/^([TR])(\d+):/);
+  if(m){c.timer=+m[2];t=t.slice(m[0].length);if(m[1]==='R')c.kind='r'}
+  if(!c.kind){
+    if(t.startsWith('C:')){c.kind='c';t=t.slice(2)}
+    else if(t.startsWith('V:')){c.kind='v';t=t.slice(2)}
+    else if(t.startsWith('K:')){c.kind='k';t=t.slice(2)}
+    else if(t.startsWith('S:')){c.kind='s';t=t.slice(2)}
+    else if(t.startsWith('P:')){c.kind='p';c.secret=t.slice(2);t='Pantomime: '+t.slice(2)}
+    else if(/^[ZMELB]:/.test(t)){const k=t[0],parts=t.slice(2).split('|').map(x=>fill(x,a,b));t=parts[0];
+      if(k==='Z'){c.kind='z';c.right=parts[1];c.opts=shuffle(parts.slice(1,5))}
+      if(k==='M'){c.kind='m';c.opts=shuffle(parts.slice(1))}
+      if(k==='E'){c.kind='e';c.ans=parts[1]==='?'?null:+parts[1];c.unit=parts[2]||''}
+      if(k==='L')c.kind='l';
+      if(k==='B'){c.kind='b';c.topic=t;c.timer=30}}
+    else c.kind='q';
+  }
+  c.text=fill(t,a,b);
+  c.mult=(S.mod.double?2:1)*(S.mod.allin?3:1)*(isFinale()?2:1);
+  c.allin=!!S.mod.allin;
+  return c;
+}
+
+/* ---------- Ablauf ---------- */
+function startGame(){window.__track&&__track('spiel-start');
+  Object.assign(S,{t:0,sc:[0,0],str:[0,0],best:[0,0],sd:0,jk:[0,0],q:queues(),log:[],mod:{},cur:null,fate:null,gain:[],cd:false,fates:0});
+  beginTurn();show('play');
+}
+function beginTurn(){
+  S.cur=null;S.gain=[];S.cd=false;S.tdone=false;
+  if(S.t>=S.len){
+    if(S.sc[0]===S.sc[1]&&!S.sd){S.sd=1;const qc=P('quiz').cards;S.cur=makeCard(qc[rnd(qc.length)],'quiz');S.cur.sd=1;Object.assign(S,{phase:'card',st:0,stake:0,lock:[0,0],cd:false});return}
+    show('end');return}
+  const fateTurn=S.t>=2&&S.t<S.len-2&&(S.t%5===2||(S.t%5===4&&Math.random()<.2));
+  if(fateTurn){S.fate={...FATE[rnd(FATE.length)],open:false};S.phase='fate'}
+  else{dealOffer();S.phase='pick'}
+}
+function openFate(){
+  const f=S.fate;f.open=true;S.fates++;chime();buzz();
+  const i=me(),o=other(i),n=names();
+  if(f.id==='double')S.mod.double=1;
+  if(f.id==='allin')S.mod.allin=1;
+  if(f.id==='swap')S.mod.swap=1;
+  if(f.id==='joker')S.jk[i]++;
+  if(f.id==='gift')add(i,2);
+  if(f.id==='steal'){const x=Math.min(2,S.sc[o]);S.sc[o]-=x;add(i,x);if(x)S.gain.push([o,-x])}
+  if(f.id==='catch'){if(S.sc[0]===S.sc[1]){add(0,1);add(1,1)}else add(S.sc[0]<S.sc[1]?0:1,3)}
+}
+function fateAnswer(k){
+  const i=me(),o=other(i);
+  if(k===1){const x=Math.min(1,S.sc[i]);S.sc[i]-=x;add(o,x);if(x)S.gain.push([i,-x])}
+  S.fate.done=true;
+}
+function afterFate(){S.fate=null;dealOffer();S.phase='pick'}
+function choose(k){
+  const o=S.offer[k];
+  S.cur=makeCard(o.t,o.p);S.mod={};
+  S.phase='card';S.pv=0;markSeen(o.t);beep(440,.08);buzz();
+  Object.assign(S,{st:0,stake:0,lock:[0,0],est:[null,null],bid:2,bidder:null,bt:S.cur.pl,cnt:0,left:null,perf:0,cd:false});
+}
+function add(i,n){S.sc[i]+=n;if(n)S.gain.push([i,n])}
+function resolve(act){
+  const c=S.cur,i=c.pl,o=other(i),N=c.pts*c.mult;
+  S.gain=[];c.r=act;
+  if(act==='done'||act==='right')add(i,act==='done'&&c.kind==='r'?N+1:N);
+  if(act==='wrong')add(o,1);
+  if(act==='guessed'){add(i,N);add(o,1)}
+  if(act==='match'){add(0,c.kind==='v'?Math.max(1,c.mult):N);add(1,c.kind==='v'?Math.max(1,c.mult):N)}
+  if(act==='skip'){const x=Math.min(c.allin?3:1,S.sc[i]);S.sc[i]-=x;if(x)S.gain.push([i,-x]);add(o,1);c.forfeit=FORFEIT[rnd(FORFEIT.length)]}
+  if(act==='joker'){S.jk[i]--}
+  finish(c);
+}
+function finish(c){
+  const pos=[0,1].map(k=>S.gain.filter(g=>g[0]===k).reduce((s,g)=>s+g[1],0));
+  const w=pos[0]>0&&pos[1]<=0?0:pos[1]>0&&pos[0]<=0?1:-1;
+  if(w>=0){S.str[w]++;S.str[1-w]=0;S.best[w]=Math.max(S.best[w],S.str[w]);if(S.str[w]>=3){add(w,1);c.streak=S.str[w]}}
+  S.log.push(c);S.phase='done';stopAll();
+  if(S.gain.some(g=>g[1]>0))chime();else beep(220,.25);
+}
+const Npts=c=>c.pts*c.mult;
+function stakeRes(g,win){const s=Math.min(S.stake,Math.max(0,S.sc[g]));if(!s)return;if(win)add(g,s);else{S.sc[g]-=s;S.gain.push([g,-s]);add(1-g,s)}}
+function mGuess(k){const c=S.cur,g=c.pl,o=1-g;S.gain=[];c.pick=c.opts[k];const ok=c.pick===c.sec;c.r=ok?'right':'wrong';
+  if(ok)add(g,Npts(c));else add(o,1);stakeRes(g,ok);
+  c.res=ok?`Richtig! ${c.a} hat „${c.sec}“ getippt.`:`Daneben! ${c.a} hat „${c.sec}“ getippt.`;finish(c)}
+function lGuess(k){const c=S.cur,t=c.pl,g=1-t;S.gain=[];const ok=k===c.sec;c.r=ok?'caught':'fooled';c.win=ok?g:t;
+  add(ok?g:t,Npts(c));stakeRes(g,ok);
+  c.res=ok?`Erwischt! Nummer ${c.sec+1} war gelogen.`:`Reingelegt! Gelogen war Nummer ${c.sec+1}.`;finish(c)}
+function zTap(p,k){const c=S.cur;if(S.phase!=='card'||S.lock[p])return;
+  if(c.opts[k]===c.right){S.gain=[];add(p,Npts(c));c.win=p;c.r='z';c.res=`${names()[p]} war schneller: ${c.right}`;finish(c)}
+  else{S.lock[p]=1;buzz();beep(180,.2);if(S.lock[0]&&S.lock[1]){S.gain=[];c.win=-1;c.r='z';c.res=`Beide falsch! Richtig: ${c.right}`;finish(c)}}}
+const num=s=>{s=String(s).replace(/[^\d]/g,'');return s===''?null:+s};
+const fmt=x=>x==null?'–':Number(x).toLocaleString('de-DE');
+function eSave(){const el=$('estIn'),v=num(el&&el.value);if(v==null){el&&el.focus();return}
+  const c=S.cur;if(S.st<2){S.est[S.st===0?c.pl:1-c.pl]=v;S.st++}else c.ans=v;
+  if(S.st===2&&c.ans!=null)eResolve()}
+function eResolve(){const c=S.cur,N=Npts(c),d=S.est.map(x=>Math.abs(x-c.ans)),n=names();S.gain=[];
+  const tol=c.unit?Math.abs(c.ans)*.02:0,w=d[0]<d[1]?0:d[1]<d[0]?1:-1;c.r='e';c.win=w;
+  if(w<0){add(0,1);add(1,1);c.res='Gleich nah dran! Beide +1 ♥'}
+  else{const hit=d[w]<=tol;add(w,hit?N*2:N);c.res=(hit?'Volltreffer! ':'')+n[w]+' lag näher dran.'}
+  finish(c)}
+function bResolve(ok){const c=S.cur,N=Npts(c),p=S.perf,n=names();S.gain=[];c.r='b';c.win=ok?p:1-p;
+  add(ok?p:1-p,N+(ok&&S.bid>=8?1:0));
+  c.res=ok?`${n[p]} hat ${S.bid} geschafft!`:`${n[p]} hat nur ${S.cnt} von ${S.bid} geschafft.`;finish(c)}
+function stakeHTML(g){const mx=Math.min(3,S.sc[g]);if(mx<1)return '';
+  return `<div class="stake"><span>Einsatz von ${esc(names()[g])}<small>Richtig: obendrauf. Falsch: geht an ${esc(names()[1-g])}.</small></span><div class="seg">${[0,1,2,3].filter(x=>x<=mx).map(x=>`<button data-stake="${x}" class="${S.stake===x?'on':''}" aria-pressed="${S.stake===x}">${x?x+' ♥':'0'}</button>`).join('')}</div></div>`}
+function renderComp(c,N,badges){
+  const n=names(),A=c.a,B=c.b,opt=at=>`<div class="opts">${c.opts.map((x,k)=>`<button data-${at}="${k}">${esc(x)}</button>`).join('')}</div>`;
+  let turn='',big=c.text,sub='',body='',acts='';
+  if(S.phase==='done'){
+    if(c.kind==='z')big=c.text;
+    if(c.kind==='b')big=c.topic;
+    body=`<div class="res">${esc(c.res||'')}</div>`+gainHTML()+(c.streak?`<div class="streak">🔥 Serie × ${c.streak} · +1 Bonus</div>`:'');
+    if(c.kind==='e')sub=`Lösung: ${fmt(c.ans)} ${c.unit} · ${n[0]}: ${fmt(S.est[0])} · ${n[1]}: ${fmt(S.est[1])}`;
+    if(c.kind==='z')sub='Richtig: '+c.right;
+    acts=`<button class="solid" data-act="next">${S.t+1>=S.len?'Zur Auswertung':'Nächster Zug →'}</button>`;
+  }else if(c.kind==='m'){
+    if(!S.st){turn=`Nur ${A} schaut aufs Handy!`;sub=`${A} tippt heimlich die ehrliche Antwort. ${B}, wegschauen!`;body=opt('ms')}
+    else{turn=`${B} rät · richtig +${N} ♥ · falsch: ${A} +1 ♥`;sub=`Handy zu ${B}. Was hat ${A} getippt?`;body=stakeHTML(c.pl)+opt('mg')}
+  }else if(c.kind==='l'){
+    if(!S.st){turn=`Lügendetektor · ${B} erzählt, ${A} rät`;sub=`${B}: Denk dir drei kurze Aussagen aus, eine davon gelogen. Tipp heimlich, welche Nummer die Lüge ist. ${A}, wegschauen!`;body=`<div class="opts three">${[0,1,2].map(k=>`<button data-ls="${k}">Nr. ${k+1}</button>`).join('')}</div>`}
+    else{turn=`${A} ist der Lügendetektor`;sub=`${B} erzählt jetzt alle drei. ${A}: Welche war gelogen? Erwischt: ${A} +${N} ♥. Reingelegt: ${B} +${N} ♥.`;body=stakeHTML(1-c.pl)+`<div class="opts three">${[0,1,2].map(k=>`<button data-lg="${k}">Nr. ${k+1}</button>`).join('')}</div>`}
+  }else if(c.kind==='e'){
+    const who=S.st===0?c.pl:S.st===1?1-c.pl:-1;
+    const inp=ph=>`<div class="est"><input class="in" id="estIn" inputmode="numeric" autocomplete="off" placeholder="${ph}" aria-label="${ph}">${c.unit?`<span>${esc(c.unit)}</span>`:''}</div>`;
+    if(who>=0){turn=`${n[who]} schätzt heimlich`;sub=(S.st===0?`${n[1-who]}, nicht hinschauen! `:`Jetzt ${n[who]}. `)+`Näher dran: +${N} ♥. Volltreffer: doppelt.`;body=inp('Deine Zahl');acts=`<button class="solid" data-act="est">Verdeckt speichern</button>`}
+    else{turn='Jetzt nachschauen!';sub='Schaut gemeinsam nach und tippt die echte Zahl ein.';body=inp('Echte Zahl');acts=`<button class="solid" data-act="est">Auflösen</button>`}
+  }else if(c.kind==='z'){
+    if(!S.cd){turn=c.sd?'Stechen! Gleichstand, eine Frage entscheidet':'Blitz-Quiz · beide gegeneinander';big='Legt das Handy flach zwischen euch.';sub=`${n[1]} sitzt oben, ${n[0]} unten. Wer zuerst richtig tippt: +${N} ♥. Falsch getippt: gesperrt.`;acts=`<button class="solid" data-act="count" id="cdBtn">Bereit? 3, 2, 1 …</button>`}
+    else{const half=p=>`<div class="half ${p===1?'top':''} ${S.lock[p]?'locked':''}"><div class="who">${esc(n[p])}${S.lock[p]?' · gesperrt':''}</div><div class="zq">${esc(c.text)}</div><div class="opts">${c.opts.map((x,k)=>`<button data-z="${p},${k}" ${S.lock[p]?'disabled':''}>${esc(x)}</button>`).join('')}</div></div>`;
+      return `<div class="duel">${half(1)}${half(0)}</div>`}
+  }else if(c.kind==='b'){
+    if(!S.st){turn=`Überbieten · ${n[S.bt]} ist dran`;big=`${c.topic}: Wie viele schaffst du in 30 Sekunden?`;
+      sub=S.bidder==null?`${n[S.bt]} gibt das erste Gebot ab.`:`Gebot: ${S.bid} von ${n[S.bidder]}. ${n[S.bt]}: höher gehen oder „Mach doch!“?`;
+      acts=`<button class="solid" data-act="bidup">Ich schaffe ${S.bid+1}</button>`+(S.bidder!=null?`<button data-act="bidcall">Mach doch! (${esc(n[S.bidder])}: ${S.bid})</button>`:'')}
+    else{const pf=S.perf;turn=`${n[pf]} muss liefern`;big=`${c.topic}: ${S.bid} Stück`;sub=`${n[1-pf]} zählt mit und tippt bei jedem Treffer. Geschafft: ${n[pf]} +${N} ♥. Sonst: ${n[1-pf]} +${N} ♥.`;
+      body=`<button class="counter" data-act="cnt">+1<b>${S.cnt} / ${S.bid}</b></button>`;
+      acts=S.tdone?`<button class="solid" data-act="bfail">Zeit um · nicht geschafft</button><button data-act="bok">Doch geschafft</button>`:`<button class="solid" data-act="timer" id="tBtn">${tm?S.left+' s':'Los! · 30 s'}</button><button data-act="bfail">Aufgeben</button>`}
+  }
+  return `<div class="${S.tm0||S.phase==='done'?'':'flip'}"><div class="turn">${badges}${esc(turn)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${body}<div class="acts">${acts}</div></div>`;
+}
+function nextTurn(){S.t++;beginTurn();renderPlay()}
+
+/* ---------- Anzeige ---------- */
+function setTheme(c){document.querySelector('meta[name=theme-color]').content=c}
+function show(name){
+  stopAll();
+  for(const id of ['home','play','end'])$(id).hidden=id!==name;
+  S.screen=name;
+  if(name!=='play')setTheme('#170d12');
+  if(name==='home')renderHome();
+  if(name==='play')renderPlay();
+  if(name==='end')renderEnd();
+  scrollTo(0,0);
+}
+function dailyQ(){
+  const qs=PACKS.filter(p=>!p.pro).flatMap(p=>p.cards).filter(t=>!/^[A-Z]\d*:/.test(t));
+  const d=new Date(),day=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5);
+  return qs[(day*7)%qs.length];
+}
+function renderHome(){
+  $('nA').value=S.a;$('nB').value=S.b;
+  $('daily').textContent=dailyQ();
+  $('packs').innerHTML=PACKS.map(p=>{
+    const on=S.packs.includes(p.id),locked=p.pro&&!S.pro;
+    return `<button class="pack ${on?'on':''}" style="--c:${p.c};--f:${p.f}" data-pack="${p.id}" aria-pressed="${on}">
+      ${locked?'<span class="tag">PRO</span>':on?'<span class="check">✓</span>':''}
+      <b>${p.name}</b><i>${p.desc} · +${p.pts} ♥ · ${p.cards.length} Karten</i></button>`}).join('');
+  $('len').innerHTML=[12,20,30].map(n=>`<button data-len="${n}" class="${S.len===n?'on':''}" aria-pressed="${S.len===n}">${n}</button>`).join('');
+  renderFavs();checkStart();
+}
+function checkStart(){
+  const ok=S.a&&S.b&&S.packs.length;
+  $('start').disabled=!ok;
+  $('start').textContent=!S.a||!S.b?'Beide Namen eintragen':!S.packs.length?'Kategorie wählen':'Duell starten';
+}
+function renderFavs(){
+  $('favBox').hidden=!S.fav.length;
+  $('favSum').textContent='Eure Lieblingsfragen ('+S.fav.length+')';
+  $('favList').innerHTML=S.fav.map((f,i)=>`<li>${esc(f)}<button data-unfav="${i}">entfernen</button></li>`).join('');
+}
+const KIND={m:'Kennst du mich?',z:'Blitz-Quiz',e:'Schätzen',l:'Lügendetektor',b:'Überbieten',p:'Pantomime',q:'Frage',k:'Wie gut kennst du mich?',s:'Gleichzeitig!',v:'Wer von uns?',c:'Challenge',r:'Schnellrunde'};
+function colors(c,f){const el=$('play');el.style.setProperty('--c',c);el.style.setProperty('--f',f);setTheme(c)}
+function renderSB(){
+  const n=names(),i=me();
+  $('sb').innerHTML=[0,1].map(k=>`<div class="pl ${k===i&&S.phase!=='done'?'on':''} ${S.gain.some(g=>g[0]===k)?'bump':''}"><span>${esc(n[k])}${S.str[k]>=2?' 🔥'+S.str[k]:''}</span><b>${S.sc[k]} ♥</b></div>`).join('');
+  const heat=Math.min(3,Math.floor(S.t/S.len*4));
+  $('heat').textContent='🔥'.repeat(heat+1)+' '+TEMP[heat];
+  const j=S.jk[i];$('jk').textContent=j?'🃏 Joker × '+j:'';
+  $('cnt').textContent=Math.min(S.t+1,S.len)+'/'+S.len;
+}
+function renderPlay(){
+  if(S.screen!=='play')return;
+  const n=names(),i=me(),o=other(i),st=$('stage');
+  let h='';
+  if(S.phase==='pick'){
+    colors('#170d12','#fbe9dc');
+    $('lbl').textContent=isFinale()?'Finale · doppelte Punkte':'Zug '+(S.t+1);
+    const mods=[S.mod.double&&'Doppelte Punkte',S.mod.allin&&'Alles oder nichts',S.mod.swap&&n[o]+' muss spielen',isFinale()&&'Finale ×2'].filter(Boolean);
+    h=`<div class="turn">${mods.map(m=>`<span class="badge">${esc(m)}</span>`).join('')}</div>
+      <div class="big">${esc(n[i])}, wähl eine Karte.</div>
+      <div class="sub">Mutigere Kategorien bringen mehr Herzen.</div>
+      <div class="hand">${S.offer.map((x,k)=>{const p=P(x.p);return `<button class="fc" data-pick="${k}" style="--c:${p.c};--f:${p.f}" aria-label="${esc(p.name)}, ${p.pts} Herzen"><b>${esc(p.name)}</b><em>?</em><i>+${p.pts} ♥</i></button>`}).join('')}</div>`;
+  }else if(S.phase==='fate'){
+    colors('#2a1240','#f4b740');
+    $('lbl').textContent='Schicksal';
+    const f=S.fate;
+    if(!f.open)h=`<div class="big">${esc(n[i])} zieht eine Schicksalskarte.</div><button class="fate" data-act="fate"><em>✦</em>Aufdecken</button>`;
+    else{
+      const t=f.t.replace(/\{o\}/g,n[o]);
+      h=`<div class="flip"><div class="turn">Schicksalskarte für ${esc(n[i])}</div><div class="big">${esc(f.h)}</div><div class="sub" style="font-size:21px;opacity:1">${esc(t)}</div>
+        ${gainHTML()}
+        <div class="acts">${f.ask&&!f.done?f.ask.map((x,k)=>`<button class="${k?'':'solid'}" data-fa="${k}">${esc(x)}</button>`).join(''):`<button class="solid" data-act="afterFate">Weiter</button>`}</div></div>`;
+    }
+  }else{
+    const c=S.cur,p=P(c.p);
+    colors(p.c,p.f);
+    $('lbl').textContent=KIND[c.kind]+' · '+p.name;
+    const N=c.pts*c.mult;
+    const badges=[c.mult>1&&'×'+c.mult+' Punkte',c.allin&&'Alles oder nichts',c.pl!==i&&'Rollentausch'].filter(Boolean).map(m=>`<span class="badge">${esc(m)}</span>`).join('');
+    if('mzelb'.includes(c.kind)){$('lbl').textContent=(c.sd?'Stechen · ':'')+KIND[c.kind]+(isFinale()?' · Finale ×2':'');st.innerHTML=renderComp(c,N,badges);S.tm0=0;renderSB();return}
+    let turn='',sub='',acts='',shown=c.text;
+    const fav=S.fav.includes(c.text),favB=`<button class="favb" data-act="fav" aria-pressed="${fav}">${fav?'♥ Gemerkt':'♡ Merken'}</button>`;
+    if(c.kind==='q'){turn=c.a+' liest vor · '+c.b+' antwortet';
+      acts=`<button class="solid" data-r="done">Beantwortet · +${N} ♥</button><button data-r="skip">Lieber nicht · −${c.allin?3:1} ♥, ${esc(c.a)} +1</button>${S.jk[c.pl]?'<button data-r="joker">🃏 Joker</button>':''}${favB}`}
+    if(c.kind==='k'){turn=c.a+' denkt sich die Antwort · '+c.b+' rät';sub=c.a+' verrät die Antwort erst danach.';
+      acts=`<button class="solid" data-r="right">Richtig · +${N} ♥</button><button data-r="wrong">Daneben · ${esc(c.a)} +1 ♥</button>`}
+    if(c.kind==='s'||c.kind==='v'){turn='Beide gleichzeitig';
+      sub=c.kind==='s'?'Jeder denkt sich eine Antwort. Auf drei sagt ihr sie gleichzeitig.\nGleiche Antwort: beide +'+N+' ♥':'Auf drei zeigt ihr beide auf die Person.\nGleich gezeigt: beide +'+Math.max(1,c.mult)+' ♥';
+      acts=S.cd?`<button class="solid" data-r="match">Gleich ♥</button><button data-r="diff">Anders</button>`:`<button class="solid" data-act="count" id="cdBtn">3, 2, 1 …</button>`}
+    if(c.kind==='c'){turn='Challenge für '+c.b;
+      acts=(c.timer&&!S.tdone?`<button class="solid" data-act="timer" id="tBtn">Timer starten · ${c.timer} s</button>`:'')+`<button class="${c.timer&&!S.tdone?'':'solid'}" data-r="done">Geschafft · +${N} ♥</button><button data-r="skip">Kneifen · −${c.allin?3:1} ♥, ${esc(c.a)} +1</button>`}
+    if(c.kind==='p'){turn='Pantomime · '+c.b+' spielt, '+c.a+' rät';
+      if(!S.pv){shown='Nur '+c.b+' schaut aufs Handy!';sub=c.a+', kurz wegschauen.';acts=`<button class="solid" data-act="pv">Begriff zeigen</button>`}
+      else if(S.pv===1){shown=c.secret;sub='Merken, Handy weglegen und ohne Worte darstellen!';acts=`<button class="solid" data-act="pgo">Los · 45 s</button>`}
+      else{shown='Darstellen ohne Worte!';sub=c.a+' rät. Erraten: '+c.b+' +'+N+' ♥, '+c.a+' +1 ♥';acts=(S.tdone?'':`<button data-act="timer" id="tBtn">45 s</button>`)+`<button class="solid" data-r="guessed">Erraten</button><button data-r="fail">Nicht erraten</button>`}
+    }
+    if(c.kind==='r'){turn='Schnellrunde für '+c.b;sub='Geschafft? +'+(N+1)+' ♥';
+      acts=(!S.tdone?`<button class="solid" data-act="timer" id="tBtn">Los! · ${c.timer} s</button>`:'')+`<button class="${S.tdone?'solid':''}" data-r="done">Geschafft</button><button data-r="fail">Nicht geschafft</button>`}
+    if(S.phase==='done'){
+      acts=`<button class="solid" data-act="next">${S.t+1>=S.len?'Zur Auswertung':'Nächster Zug →'}</button>`+(c.kind==='q'||c.kind==='k'||c.kind==='s'?favB:'');
+      if(c.r==='skip')sub=fill(c.forfeit,c.a,c.b);else if(c.kind!=='q')sub='';
+    }
+    h=`<div class="${S.phase==='card'&&!S.cd&&!S.tm0?'flip':''}"><div class="turn">${badges}${esc(turn)}</div><div class="big">${esc(S.phase==='done'&&c.kind==='p'?'Begriff: '+c.secret:shown)}</div><div class="sub">${esc(sub)}</div>${S.phase==='done'?gainHTML():''}<div class="acts">${acts}</div></div>`;
+  }
+  st.innerHTML=h;S.tm0=0;
+  renderSB();
+}
+function gainHTML(){
+  if(!S.gain.length)return S.phase==='done'?'<div class="gain"><div>Keine Punkte.</div></div>':'';
+  const n=names();
+  return '<div class="gain">'+S.gain.map(([k,v])=>`<div>${v>0?'+':'−'}${Math.abs(v)} ♥ ${esc(n[k])}</div>`).join('')+'</div>';
+}
+let tm=null;
+function stopAll(){clearInterval(tm);tm=null}
+function runTimer(sec){
+  if(tm)return;
+  S.left=sec;const up=()=>{const x=$('tBtn');if(x)x.textContent=S.left+' s'};up();
+  tm=setInterval(()=>{S.left--;
+    if(S.left>0){up();if(S.left<=3)beep(660,.1);return}
+    stopAll();S.left=null;S.tdone=true;beep(520,.6,.15);buzz();S.tm0=1;renderPlay();
+  },1000);
+}
+function countdown(){
+  if(tm||S.cd)return;
+  const seq=['3','2','1','Jetzt!'];let i=0;
+  const t=()=>{const b=$('cdBtn');if(b)b.textContent=seq[i];beep(i<3?600:900,i<3?.1:.3);if(i===3){stopAll();setTimeout(()=>{S.cd=true;S.tm0=1;renderPlay()},700);return}i++};
+  t();tm=setInterval(t,850);
+}
+
+/* ---------- Auswertung ---------- */
+function renderEnd(){window.__track&&(__track('spiel-ende'),window.__pwaHint&&__pwaHint());
+  const n=names(),[x,y]=S.sc,d=S.log;
+  $('pdate').textContent=new Date().toLocaleDateString('de-DE');
+  const win=x===y?-1:x>y?0:1;
+  $('endTitle').textContent=win<0?'Unentschieden!':n[win]+' gewinnt!';
+  $('final').textContent=x+' : '+y;
+  const pr=PRIZE[(x*7+y*3)%PRIZE.length];
+  $('prize').textContent=win<0?'Ihr habt beide einen Wunsch frei.':'Preis für '+n[win]+': '+pr+'.';
+  const v=d.filter(c=>(c.kind==='v'||c.kind==='s')&&c.r),m=v.filter(c=>c.r==='match').length;
+  const cats={};d.forEach(c=>cats[c.p]=(cats[c.p]||0)+1);
+  const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+  const brave=[0,1].map(k=>d.filter(c=>c.pl===k&&c.r==='done').reduce((s,c)=>s+c.pts,0));
+  $('score').innerHTML=[
+    [v.length?Math.round(m/v.length*100)+' %':'–','auf einer Wellenlänge'],
+    [top?P(top[0]).name:'–','Lieblingskategorie'],
+    [d.filter(c=>c.r==='skip').length,'× gekniffen'],
+    [S.fates,'Schicksalskarten'],
+    [brave[0]===brave[1]?'Beide':n[brave[0]>brave[1]?0:1],'war mutiger'],
+    [TEMP[Math.min(3,Math.floor(Math.max(0,S.t-1)/S.len*4))],'Temperatur erreicht'],
+    [S.best[0]===S.best[1]?S.best[0]+'× beide':n[S.best[0]>S.best[1]?0:1]+' · '+Math.max(...S.best)+'×','längste Siegesserie'],
+    [(()=>{const z=[0,1].map(k=>d.filter(c=>c.kind==='z'&&c.win===k).length);return z[0]+z[1]?(z[0]===z[1]?'Gleichstand':n[z[0]>z[1]?0:1])+' '+Math.max(...z)+':'+Math.min(...z):'–'})(),'Quiz-Ass']
+  ].map(z=>`<div><b>${esc(z[0])}</b><small>${z[1]}</small></div>`).join('');
+  const know=k=>{const r=d.filter(c=>(c.kind==='k'||c.kind==='m')&&c.r&&c.pl===k);return [r.filter(c=>c.r==='right').length,r.length]};
+  const rows=[0,1].map(k=>[n[k],...know(k)]).filter(r=>r[2]);
+  $('bars').innerHTML=rows.length?'<small style="font-weight:800;opacity:.9">Wer kennt wen besser?</small>'+rows.map(([nm,r,t])=>`<div><span>${esc(nm)}</span><i style="--w:${Math.round(r/t*100)}%"></i><span>${r}/${t}</span></div>`).join(''):'';
+  const favs=S.fav.filter(f=>d.some(c=>c.text===f));
+  $('endFavs').innerHTML=favs.length?'<small style="font-weight:800;opacity:.9">Eure Lieblingsfragen heute</small><ol>'+favs.map(f=>`<li>${esc(f)}</li>`).join('')+'</ol>':'';
+}
+
+/* ---------- Ereignisse ---------- */
+$('nA').addEventListener('input',e=>{S.a=e.target.value.trim();save();checkStart()});
+$('nB').addEventListener('input',e=>{S.b=e.target.value.trim();save();checkStart()});
+$('packs').onclick=e=>{
+  const b=e.target.closest('[data-pack]');if(!b)return;
+  const p=P(b.dataset.pack);
+  if(p.pro&&!S.pro){$('pro').hidden=false;$('unlock').focus();return}
+  S.packs=S.packs.includes(p.id)?S.packs.filter(x=>x!==p.id):[...S.packs,p.id];save();renderHome();
+};
+$('len').onclick=e=>{const b=e.target.closest('[data-len]');if(b){S.len=+b.dataset.len;save();renderHome()}};
+$('favList').onclick=e=>{const b=e.target.closest('[data-unfav]');if(b){S.fav.splice(+b.dataset.unfav,1);save();renderFavs()}};
+$('start').onclick=()=>{if(S.a&&S.b&&S.packs.length&&S.a.toLowerCase()===S.b.toLowerCase())S.b+=' 2';startGame()};
+$('unlock').onclick=()=>{S.pro=true;S.packs=[...new Set([...S.packs,...PACKS.filter(p=>p.pro).map(p=>p.id)])];save();$('pro').hidden=true;renderHome()};
+$('proClose').onclick=()=>{$('pro').hidden=true};
+$('pro').onclick=e=>{if(e.target.id==='pro')$('pro').hidden=true};
+$('stage').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pick!=null){choose(+b.dataset.pick);S.tdone=false;renderPlay();return}
+  if(b.dataset.fa!=null){fateAnswer(+b.dataset.fa);renderPlay();return}
+  if(b.dataset.r){stopAll();resolve(b.dataset.r);renderPlay();return}
+  if(b.dataset.stake!=null){S.stake=+b.dataset.stake;S.tm0=1;renderPlay();return}
+  if(b.dataset.ms!=null){S.cur.sec=S.cur.opts[+b.dataset.ms];S.st=1;beep(500,.06);buzz();renderPlay();return}
+  if(b.dataset.mg!=null){mGuess(+b.dataset.mg);renderPlay();return}
+  if(b.dataset.ls!=null){S.cur.sec=+b.dataset.ls;S.st=1;beep(500,.06);buzz();renderPlay();return}
+  if(b.dataset.lg!=null){lGuess(+b.dataset.lg);renderPlay();return}
+  if(b.dataset.z){const [p,k]=b.dataset.z.split(',').map(Number);zTap(p,k);S.tm0=1;renderPlay();return}
+  const a=b.dataset.act;
+  if(a==='fate'){openFate();renderPlay()}
+  else if(a==='afterFate'){S.gain=[];afterFate();renderPlay()}
+  else if(a==='next'){stopAll();nextTurn()}
+  else if(a==='timer')runTimer(S.cur.timer||45);
+  else if(a==='pv'){S.pv=1;S.tm0=1;renderPlay()}
+  else if(a==='pgo'){S.pv=2;S.tm0=1;renderPlay();runTimer(45)}
+  else if(a==='count')countdown();
+  else if(a==='est'){eSave();renderPlay();const el=$('estIn');if(el)el.focus()}
+  else if(a==='bidup'){S.bid++;S.bidder=S.bt;S.bt=1-S.bt;beep(520,.06);S.tm0=1;renderPlay()}
+  else if(a==='bidcall'){S.st=1;S.perf=S.bidder;S.cnt=0;S.tdone=false;chime();renderPlay()}
+  else if(a==='cnt'){if(S.phase!=='card')return;S.cnt++;beep(700+S.cnt*20,.05);if(S.cnt>=S.bid){stopAll();bResolve(true)}S.tm0=1;renderPlay()}
+  else if(a==='bok'){bResolve(true);renderPlay()}
+  else if(a==='bfail'){stopAll();bResolve(false);renderPlay()}
+  else if(a==='fav'){const t=S.cur.text;S.fav=S.fav.includes(t)?S.fav.filter(x=>x!==t):[...S.fav,t];save();S.tm0=1;renderPlay()}
+};
+$('quit').onclick=()=>show(S.log.length>=3?'end':'home');
+$('again').onclick=startGame;
+$('toHome').onclick=()=>show('home');
+addEventListener('keydown',e=>{
+  if(!$('pro').hidden){if(e.key==='Escape')$('pro').hidden=true;return}
+  if(S.screen==='play'&&e.key==='Escape')$('quit').click();
+});
+
+/* ---------- Start ---------- */
+function boot(hot){
+  Object.assign(S,load());
+  if(hot&&hot.screen)Object.assign(S,hot);
+  S.packs=(S.packs||[]).filter(id=>PACKS.some(p=>p.id===id&&(!p.pro||S.pro)));
+  if(!S.packs.length)S.packs=PACKS.filter(p=>!p.pro).map(p=>p.id);
+  if(![12,20,30].includes(S.len))S.len=20;
+  S.fav=S.fav||[];
+  show((S.screen==='play'&&S.offer.length)||(S.screen==='end'&&S.log.length)?S.screen:'home');
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+<div class="pwa-foot"><a href="ehrenlos/">Ehrenlos – das Partyspiel</a> · <a href="datenschutz.html">Datenschutz</a></div>
+<div id="pwa" role="dialog" aria-live="polite"></div>
+<script src="config.js"></script>
+<script>
+(()=>{
+ const APP="naeher", KEY='pwa.hint.'+APP;
+ const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const tiktok=/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua), inApp=tiktok||/Instagram|FBAN|FBAV|Snapchat/i.test(ua);
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ // anonymous counting (GoatCounter, no cookies, no personal data); off until a code is set in config.js
+ const C=window.SITE_CONFIG||{};
+ const q=[];window.__track=n=>{const f=()=>window.goatcounter.count({path:'event/'+APP+'/'+n,title:n,event:true});window.goatcounter&&window.goatcounter.count?f():q.push(f)};
+ if(C.goatcounter){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://'+C.goatcounter+'.goatcounter.com/count';
+  s.onload=()=>{const w=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(w);q.splice(0).forEach(f=>f())}},200)};document.head.appendChild(s)}
+ if(standalone)__track('start-vom-homescreen');else if(tiktok)__track('aus-tiktok');
+ addEventListener('appinstalled',()=>{__track('installiert');hide()});
+ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ // install hint
+ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;render()});
+ const el=document.getElementById('pwa');
+ function hide(){el.classList.remove('on')}
+ function render(force){
+  if(standalone)return;
+  const seen=+localStorage.getItem(KEY)||0;if(!force&&seen>=2)return;
+  let msg='',btn='';
+  if(inApp)msg='<b>Als App speichern:</b> Tippe oben rechts auf <b>⋯</b> und dann auf <b>„Im Browser öffnen“</b>.';
+  else if(bip){msg='<b>Als App speichern</b> – startet direkt vom Home-Bildschirm, auch offline.';btn='<button class="go">Installieren</button>'}
+  else if(/Android/.test(ua))msg='<b>Als App speichern:</b> Tippe oben rechts auf <b>⋮</b> und dann auf <b>„Zum Startbildschirm hinzufügen“</b>.';
+  else if(ios)msg='<b>Als App speichern:</b> Tippe unten auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> und dann auf <b>„Zum Home-Bildschirm“</b>.';
+  else return;
+  el.innerHTML='<img src="icons/icon-192.png" alt=""><p>'+msg+'</p>'+btn+'<button class="x" aria-label="Schließen">×</button>';
+  el.classList.add('on');
+  el.querySelector('.x').onclick=()=>{localStorage.setItem(KEY,seen+1);hide()};
+  const b=el.querySelector('.go');if(b)b.onclick=async()=>{bip.prompt();const r=await bip.userChoice;__track(r.outcome==='accepted'?'installiert':'install-abgelehnt');bip=null;hide()};
+ }
+ window.__pwaHint=()=>setTimeout(()=>render(true),900);
+ setTimeout(render,1800);
+})();
+</script>
+</body>
+</html>

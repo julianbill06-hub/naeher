@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121014">
+<title>Ehrenlos – Partyspiel</title>
+<style>@font-face{font-family:'Archivo Black';src:url(../fonts/ArchivoBlack.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Inter';src:url(../fonts/Inter.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
+<style>
+:root{color-scheme:dark;--bg:#121014;--ink:#fff8ef;--mute:#b6ada3;--line:#2c2731;--card:#1d1a21;--y:#ffd23f;--r:#ff4757;--b:#3d6bff;--o:#ff8a1f;--t:#17c9b1;--p:#ff6fb1;--w:#f4efe6;--k:#0a0a0c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h1,h2,.big{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 110px);display:flex;flex-direction:column;gap:22px}
+.mute{color:var(--mute)}
+small,.small{font-size:13px}
+
+/* hero */
+.hero{position:relative;height:250px;margin-top:4px}
+.hero h1{font-size:54px;position:absolute;left:0;bottom:0;z-index:5;text-shadow:0 4px 0 #000}
+.mini{position:absolute;width:168px;height:218px;border-radius:22px;padding:18px;font:16px/1.15 "Archivo Black",sans-serif;color:#121014;box-shadow:0 14px 30px #0008}
+.mini span{display:block;font:600 12px Inter,sans-serif;margin-bottom:10px;opacity:.75}
+.m1{background:var(--b);color:#fff;right:120px;top:20px;transform:rotate(-12deg)}
+.m2{background:var(--k);color:var(--t);border:2px solid var(--t);right:58px;top:4px;transform:rotate(-2deg)}
+.m3{background:var(--r);color:#fff;right:-6px;top:26px;transform:rotate(10deg)}
+
+section h2{font-size:24px;margin-bottom:10px}
+.row{display:flex;gap:8px}
+.in{flex:1;height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.in:focus{border-color:var(--y);outline:none}
+.btn{height:50px;border:0;border-radius:14px;padding:0 18px;font-weight:800;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-weight:600}
+.chip button{width:30px;height:30px;border-radius:50%;border:0;background:var(--line);line-height:1}
+.empty{color:var(--mute);margin:10px 0 0}
+
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pack{position:relative;text-align:left;border:3px solid transparent;border-radius:18px;padding:14px;min-height:140px;background:var(--c);color:#121014;display:flex;flex-direction:column;justify-content:space-between;gap:10px;opacity:.45;transition:opacity .15s}
+.pack.on{opacity:1;border-color:var(--ink)}
+.pack.light{color:#fff}
+.pack.dark{color:var(--t);border-color:var(--line)}
+.pack.dark.on{border-color:var(--t)}
+.pack b{font:20px/1.05 "Archivo Black",sans-serif;padding-right:44px}
+.pack i{font-style:normal;font-size:13px;font-weight:600;opacity:.9}
+.tag{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:#121014;color:var(--y);border-radius:8px;padding:2px 7px}
+.check{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#121014;color:#fff;display:grid;place-items:center;font-size:14px}
+
+.set{background:var(--card);border-radius:18px;padding:4px 16px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border:0}
+.opt span small{display:block;color:var(--mute)}
+.sw{appearance:none;width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;margin:0;transition:background .15s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked{background:var(--t)}.sw:checked::after{left:24px}
+.sw:disabled{opacity:.5}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;flex:none}
+.seg button{border:0;background:none;border-radius:10px;min-width:46px;height:38px;font-weight:800;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+.go{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,var(--bg) 35%);z-index:10}
+.go button{display:block;width:100%;max-width:488px;margin:0 auto;height:62px;border:0;border-radius:18px;background:var(--y);color:#121014;font:22px "Archivo Black",sans-serif}
+.go button:disabled{background:var(--line);color:var(--mute)}
+
+/* game */
+.play{position:fixed;inset:0;background:var(--c);color:var(--fg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 16px);transition:background .25s;user-select:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;width:100%;margin:0 auto}
+.ico{width:46px;height:46px;border-radius:50%;border:0;background:#0002;color:inherit;font-size:22px;line-height:1}
+.lbl{font-weight:800;font-size:15px;background:#0002;border-radius:99px;padding:8px 14px;white-space:nowrap}
+.cnt{font-weight:800;font-size:13px;min-width:46px;text-align:right;line-height:1.2}
+.prog{height:6px;border-radius:9px;background:#0003;margin-top:12px;overflow:hidden;max-width:640px;width:100%;margin-inline:auto}
+.prog div{height:100%;background:currentColor;transition:width .2s}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:640px;width:100%;margin:0 auto;padding:10px 4px}
+.stage .big{font-size:clamp(28px,7.6vw,44px);overflow-wrap:break-word;white-space:pre-line}
+.stage .sub{margin-top:22px;font-weight:600;font-size:18px;opacity:.85;white-space:pre-line}
+.act{margin-top:24px;align-self:flex-start;height:54px;border:0;border-radius:16px;padding:0 22px;background:var(--fg);color:var(--c);font:18px "Archivo Black",sans-serif;font-variant-numeric:tabular-nums}
+.pop{animation:pop .28s ease-out}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.foot{display:flex;align-items:center;justify-content:space-between;max-width:640px;width:100%;margin:0 auto;font-weight:600;opacity:.75}
+
+/* end + gate */
+.center{min-height:calc(100dvh - 130px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.center h1{font-size:50px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.btn.y{background:var(--y);color:#121014;height:58px;font-size:18px}
+
+/* sheet */
+.shade{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:30px}
+.sheet ul{margin:0;padding-left:20px}
+.price{font:34px "Archivo Black",sans-serif;color:var(--y)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:12px 18px;border-radius:14px;z-index:40;max-width:90vw;text-align:center}
+
+/* Bombe */
+.play.tick{animation:tick var(--sp,.6s) infinite alternate}
+@keyframes tick{to{background:#5a0f16}}
+.play.flash{animation:flash .6s ease-out}
+@keyframes flash{from{background:#fff}}
+.boomtxt{font-size:clamp(64px,22vw,120px)!important}
+
+/* Glücksrad */
+.wheel{position:relative;width:min(72vw,300px);aspect-ratio:1;margin:18px auto 0;flex:none}
+.wheel i{position:absolute;left:50%;top:-14px;margin-left:-14px;border:14px solid transparent;border-top:24px solid #121014;z-index:2}
+.disk{position:absolute;inset:0;border-radius:50%;border:5px solid #121014;background:conic-gradient(#121014 0 45deg,#fff8ef 0 90deg,#ff4757 0 135deg,#fff8ef 0 180deg,#3d6bff 0 225deg,#fff8ef 0 270deg,#17c9b1 0 315deg,#fff8ef 0 360deg);transition:transform 3.4s cubic-bezier(.15,.85,.2,1)}
+.disk span{position:absolute;left:50%;top:50%;width:47%;height:22px;margin-top:-11px;transform-origin:0 50%;text-align:right;padding-right:10px;font:800 13px Inter,sans-serif;color:#121014}
+.disk span.inv{color:#fff}
+
+/* Awards */
+.poster{background:var(--y);color:#121014;border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.poster .plogo{font:15px "Archivo Black",sans-serif;display:flex;justify-content:space-between}
+.poster h1{font-size:40px}
+.pstats{display:flex;flex-wrap:wrap;gap:8px}
+.pstats span{background:#1210141a;border-radius:99px;padding:5px 12px;font-weight:800;font-size:14px}
+.aw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;border-top:2px solid #12101422;padding-top:10px}
+.aw small{grid-column:1/-1;font-weight:800;font-size:13px;opacity:.7}
+.aw b{font:26px/1.05 "Archivo Black",sans-serif;overflow-wrap:anywhere}
+.aw em{font-style:normal;font-weight:800;font-size:14px}
+.aw.mvp{background:#121014;color:var(--y);border-radius:16px;padding:12px 14px;border:0}
+.vote{display:flex;flex-wrap:wrap;gap:8px}
+.vote button{height:46px;border-radius:99px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-weight:800}
+.vote button.on{background:var(--y);color:#121014;border-color:var(--y)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ehrenlos">
+<meta name="description" content="Das Partyspiel für eure Runde.">
+<meta property="og:title" content="Ehrenlos – Partyspiel">
+<meta property="og:description" content="Das Partyspiel für eure Runde.">
+<meta property="og:image" content="icons/icon-512.png">
+<style>:root{--pwa-acc:#ffc93c}
+#pwa{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;gap:14px;align-items:center;
+ background:rgba(20,14,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border:1px solid #ffffff22;border-radius:22px;
+ padding:14px 14px 14px 18px;font:600 15px/1.35 Inter,system-ui,sans-serif;box-shadow:0 18px 50px #000a}
+#pwa.on{display:flex}#pwa img{width:44px;height:44px;border-radius:12px;flex:none}#pwa p{flex:1;margin:0}#pwa b{font-weight:800}
+#pwa .go{flex:none;border:0;border-radius:14px;padding:11px 16px;font:800 15px Inter,system-ui,sans-serif;background:var(--pwa-acc);color:#170d12}
+#pwa .x{flex:none;border:0;background:none;color:#fff9;font-size:24px;line-height:1;padding:4px 6px}
+.pwa-foot{text-align:center;font:600 13px Inter,system-ui,sans-serif;opacity:.55;padding:28px 0 calc(30px + env(safe-area-inset-bottom))}
+.pwa-foot a{color:inherit}
+</style>
+</head>
+<body>
+
+<!-- Start -->
+<main class="app" id="home" hidden>
+  <div class="hero" aria-hidden="true">
+    <div class="mini m1"><span>Gericht</span>Lena klagt Tom an: „Liked alte Fotos um 3 Uhr nachts.“</div>
+    <div class="mini m2"><span>Geheimauftrag</span>Nur du darfst das lesen.</div>
+    <div class="mini m3"><span>Red Flag?</span>„Teilt den Standort mit dem Ex.“</div>
+    <h1>Ehrenlos</h1>
+  </div>
+  <p class="mute" style="margin:-6px 0 0">Das Partyspiel ohne Ehre. Bomben, Reaktionstests, Pantomime, Geheimaufträge, Gerichtsverhandlungen, Flüche, Glücksrad und Fragen, die eure Freundschaft testen. Geht auch zu zweit.</p>
+
+  <section>
+    <h2>Wer verliert heute die Ehre?</h2>
+    <form class="row" id="addForm">
+      <input class="in" id="name" maxlength="18" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done" aria-label="Name">
+      <button class="btn" type="submit">Dazu</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <p class="small mute" id="smallNote" hidden style="margin:12px 0 0"></p>
+  </section>
+
+  <section>
+    <h2>Packs</h2>
+    <div class="packs" id="packs"></div>
+  </section>
+
+  <section>
+    <h2>Einstellungen</h2>
+    <div class="set">
+      <label class="opt"><span>Alkoholfrei spielen<small>Strafpunkte statt Schlücke</small></span><input type="checkbox" class="sw" id="nonalc"></label>
+      <div class="opt"><span>Rundenlänge<small>Je länger, desto mehr Eskalation</small></span><div class="seg" id="len"></div></div>
+    </div>
+  </section>
+  <p class="small mute">Ehrenlos heißt nicht hirnlos: Trinkt Wasser zwischendurch, kennt eure Grenzen, und wer fährt, spielt alkoholfrei.</p>
+
+  <div class="go"><button id="start" disabled>Los geht's</button></div>
+</main>
+
+<!-- Spiel -->
+<div class="play" id="play" hidden>
+  <div class="bar">
+    <button class="ico" id="quit" aria-label="Spiel beenden">×</button>
+    <span class="lbl" id="lbl"></span>
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="prog"><div id="progBar"></div></div>
+  <div class="stage" id="stage" aria-live="polite">
+    <div class="big" id="txt"></div>
+    <div class="sub" id="sub"></div>
+    <div class="wheel" id="wheel" hidden><i></i><div class="disk" id="disk"></div></div>
+    <button class="act" id="act" hidden></button>
+  </div>
+  <div class="foot">
+    <button class="ico" id="back" aria-label="Vorherige Karte">‹</button>
+    <span id="hint">Tippen für die nächste Karte</span>
+    <span style="width:46px"></span>
+  </div>
+</div>
+
+<!-- Ende -->
+<main class="app" id="end" hidden>
+  <div class="poster" id="poster">
+    <div class="plogo"><span>Ehrenlos</span><span id="pdate"></span></div>
+    <h1>Awards des Abends</h1>
+    <div class="pstats" id="pstats"></div>
+    <div id="awards" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+  <section>
+    <h2>Wer war heute am ehrenlosesten?</h2>
+    <div class="vote" id="vote"></div>
+  </section>
+  <p class="small mute" style="margin:0">Screenshot machen und posten. Alle Regeln, Flüche und Urteile sind aufgehoben. Trinkt ein Glas Wasser.</p>
+  <div class="stack">
+    <button class="btn y" id="again">Nochmal, ohne Reue</button>
+    <button class="btn ghost" id="toHome">Zurück zum Start</button>
+  </div>
+</main>
+
+<!-- Pro-Vorschau -->
+<div class="shade" id="pro" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="proT">
+    <h2 id="proT">Ehrenlos Pro</h2>
+    <ul>
+      <li>„Nach Mitternacht“, „Date Night“, „Red Flags“ und „Ex-Akte“ (spicy)</li>
+      <li>„WG-Hölle“ und „Typisch Deutsch“</li>
+      <li>Jeden Monat neue Karten, keine Werbung</li>
+    </ul>
+    <div class="price">2,99 € <small class="mute" style="font:600 15px Inter">einmalig</small></div>
+    <button class="btn y" id="unlock">Freischalten (Vorschau)</button>
+    <button class="btn ghost" id="proClose">Später</button>
+    <p class="small mute" style="margin:0">Vorschau: Hier ist noch kein echter Kauf eingebaut.</p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ---------- Karten ----------
+   Platzhalter: {p1} {p2} Spieler · {d} trinkt/kassiert · {D} trinken/kassieren
+   {s} Schlücke/Strafpunkte (steigen im Lauf der Runde) · {s1} genau einer
+   Präfixe:  "Text|Ende" Regel · "M:" Geheimauftrag · "C:" Anklage (Gericht)
+             "F:" Red Flag oder Green Flag · "B:" Bombe mit Thema
+             "L:" Lügendetektor mit Thema · "X:" Fluch · "T20:" Karte mit 20-Sekunden-Timer */
+const PACKS=[
+ {id:'warm',name:'Vorglühen',desc:'Frech reinkommen',c:'var(--y)',cards:[
+  '{p1}, spiel deine letzte Sprachnachricht ab. Weigern kostet {s}.',
+  '{p1}, zeig dein fünftletztes Foto. Weigern kostet {s}.',
+  '{p1}, lies deine letzte Google-Suche vor. Weigern kostet {s}.',
+  'Alle, die „bin gleich da“ aus dem Bett geschrieben haben, {D} {s}.',
+  '{p1}, zeig deine Bildschirmzeit. Über 3 Stunden? {p1} {d} {s}.',
+  '{p1} tauft {p2} um. Wer den echten Namen sagt, {d} {s1}.|{p2} heißt wieder normal.',
+  'Alle, die ihrem Ex noch folgen, {D} {s}.',
+  'Die Person mit dem lässigsten Outfit verteilt {s}.',
+  'Zeigt auf den besten Betrüger hier. Wer die meisten Finger hat, {d} {s}.',
+  '{p1} ist ab jetzt Chef. Widerspruch kostet {s1}.|{p1} wurde abgewählt.',
+  'Alle, die schon mal ein Fake-Telefonat geführt haben, {D} {s}.',
+  'Wer stirbt zuerst in der Zombie-Apokalypse? Abstimmen! Diese Person {d} {s}.',
+  'Wer das kaputteste Handydisplay hat, verteilt {s}.',
+  '{p1}, flirte 10 Sekunden mit {p2}. Lacht {p2}, {d} {p1} {s}.',
+  'Alle mit unter 20 % Akku {D} {s}.',
+  'Wer zuletzt geweint hat, {d} {s}. Filme zählen.',
+  '{p1} gegen {p2}: Schere, Stein, Papier. Wer verliert, {d} {s}.',
+  'Alle, die heute schon gelogen haben, {D} {s}.',
+  'Wer zuletzt etwas gepostet hat, {d} {s}.',
+  '{p1} verteilt {s} an den schlechtesten Musikgeschmack.',
+  'Wer als Letztes die Hand hebt, {d} {s}. Jetzt!',
+  '{p1}, mach {p2} nach. Wer zuerst lacht, {d} {s}.',
+  'Alle Singles {D} {s}. Der Rest aus Mitleid auch.',
+  'Wer die meisten ungelesenen Nachrichten hat, {d} {s}.',
+  '{p1}, sag einen Satz ohne E. Klappt es nicht, {d} {p1} {s}.',
+  'Seltsamster Handy-Hintergrund? Zeigen! Der Sieger verteilt {s}.',
+  'Alle, die Mama heute noch nicht geantwortet haben, {D} {s}.',
+  'Wer heute am längsten gebraucht hat, um fertig zu werden, {d} {s}.',
+  'B:Automarken',
+  'B:Dinge, die man nachts googelt',
+  'B:Rapper',
+  'B:Fast-Food-Ketten',
+  'L:deine Kindheit',
+  'X:Jeder Blick aufs Handy kostet dich {s1}.',
+  'V:Wer würde beim Vorstellungsgespräch einschlafen?',
+  'V:Wer lädt aus Versehen die Familie in den falschen Chat ein?',
+  'R:Hand auf den Tisch!',
+  'E:Eine Woche ohne Handy|eine Woche ohne Duschen',
+  'Alle, die heute schon über jemanden hier gelästert haben, {D} {s}.',
+  '{p1}, nenn drei Leute aus deinen Kontakten, die du nie anrufen würdest. Sonst {s}.',
+  'Wer zuletzt im Club war, {d} {s}.',
+  '{p1} imitiert ein Mitglied der Runde. Wer es errät, verteilt {s}.',
+  'Alle mit Spitznamen aus der Schulzeit {D} {s1} und verraten ihn.',
+  'V:Wer wird eher von der eigenen Oma auf Instagram gefunden?',
+  'N:eine Story gelöscht, weil keiner reagiert hat;mich selbst gegoogelt;Selfies im Bad gemacht',
+  'E:Nie wieder Döner|nie wieder Pizza',
+  'B:Dinge im Kühlschrank',
+  'R:Daumen hoch!',
+  '{p1}, welcher Emoji beschreibt {p2}? Lacht {p2} nicht, {d} {p1} {s1}.',
+  'Alle, die gerade eine Nachricht ignorieren, {D} {s}.'
+ ]},
+ {id:'all',name:'Alle gegen alle',desc:'Gruppenspiele, alle machen mit',c:'#00e0ff',cards:[
+  'V:Wer schreibt nachts um 3 dem Ex?',
+  'V:Wer fällt auf einer Hochzeit vom Stuhl?',
+  'V:Wer fliegt zuerst aus einer Dating-Show?',
+  'V:Wer macht für Geld bei einer Reality-Show mit?',
+  'V:Wer gründet eher eine Sekte?',
+  'V:Wer wird aus den falschen Gründen berühmt?',
+  'V:Wer heiratet zuerst?',
+  'V:Wer wird eher Millionär?',
+  'R:Faust auf den Tisch!',
+  'R:An die Nase fassen!',
+  'R:Aufstehen!',
+  'R:Alle zeigen auf {p1}!',
+  'R:Hände hoch!',
+  'P:Influencer beim Unboxing',
+  'P:Erstes Date geht schief',
+  'P:Heimlich die Ex-Story anschauen',
+  'P:Fitness-Influencer am Montag',
+  'P:Katze sieht eine Gurke',
+  'P:Pizzabote im Regen',
+  'P:Opa entdeckt TikTok',
+  'N:in der Bahn eingeschlafen;jemanden blockiert und entblockt;am Telefon meine Stimme verstellt',
+  'N:in fremden Klamotten heimgegangen;jemanden absichtlich ignoriert;in den falschen Chat geschrieben',
+  'N:beim Lügen erwischt worden;ein Geschenk weiterverschenkt;krankgemeldet, ohne krank zu sein',
+  'E:Dein Suchverlauf öffentlich|deine Chats öffentlich',
+  'E:Nur noch flüstern|nur noch schreien',
+  'E:Nie wieder Musik|nie wieder Filme',
+  'E:Immer 10 Minuten zu spät|immer 2 Stunden zu früh',
+  'Paranoia: {p1} flüstert {p2} eine Frage zu, {p2} sagt laut einen Namen. Wer die Frage hören will, {d} {s}.',
+  'T60:Heißer Stuhl! {p1} beantwortet 60 Sekunden lang alles ehrlich. Kneifen kostet {s1}.',
+  'Zählrunde: Bei jeder 7 ruft ihr „Ehrenlos“. Wer patzt, {d} {s}.',
+  'Alle machen {p1} nach. Wer es vergisst, {d} {s1}.|Ihr dürft euch wieder normal bewegen.',
+  'Alle starren {p1} an. Wer zuerst lacht, {d} {s}.',
+  'Alibi: {p1} und {p2} erfinden ein Alibi, ihr verhört sie einzeln. Widerspruch? Beide {D} {s}.',
+  'Ein-Wort-Geschichte über das schlimmste Date von {p1}. Wer hängt, {d} {s1}.',
+  'Ihr schreibt einem Kontakt von {p1} etwas Komisches. Abschicken oder {p1} {d} {s}.',
+  'Kopf oder Bauch: Alle legen gleichzeitig die Hand drauf. Die Minderheit {d} {s}.',
+  'Wer zuletzt etwas Blaues berührt, {d} {s}. Los!',
+  'Lachverbot! {p1} darf alles versuchen. Wer lacht, {d} {s1}.',
+  'Alle rutschen einen Platz nach links. Wer zuletzt sitzt, {d} {s}.',
+  'V:Wer schläft zuerst ein heute?',
+  'V:Wer verliert heute Nacht das Handy?',
+  'V:Wer schreibt morgen „nie wieder Alkohol“?',
+  'R:Auf den Boden zeigen!',
+  'R:Augen zu!',
+  'P:Verliebter Teenager schreibt eine Nachricht',
+  'P:Jemand tritt barfuß auf Lego',
+  'P:Erster Tag im Fitnessstudio',
+  'N:Musik so laut gehört, dass Nachbarn klopften;auf einer Party eingeschlafen;mich in der Tür geirrt',
+  'E:Gedanken lesen können|unsichtbar sein',
+  'E:Für immer 18|für immer reich',
+  'Alle tauschen ein Kleidungsstück mit dem linken Nachbarn. Wer sich weigert, {d} {s}.',
+  'Wer als Letztes „Ehrenlos!“ ruft, {d} {s}.',
+  '{p1} erzählt einen Witz. Lacht keiner, {d} {p1} {s}.',
+  'B:Dinge, die man nachts um 4 isst'
+ ]},
+ {id:'malle',name:'Malle-Modus',desc:'Sonne, Strand, kein Plan',c:'#ff7a59',cards:[
+  'Alle mit Sonnenbrand-Selfie im Feed {D} {s}.',
+  '{p1} ist DJ: bei jeder Karte ein Refrain. Nicht mitsingen kostet {s1}.|DJ {p1} hat Feierabend.',
+  '{p1}, zeig dein schlimmstes Urlaubsfoto. Weigern kostet {s}.',
+  'Alle mit Urlaubsflirt, der nur bis zum Rückflug hielt, {D} {s}.',
+  'Liegen-Krieg: {p1} gegen {p2}. Wer zuerst einen Stuhl belegt, gewinnt. Wer verliert, {d} {s}.',
+  'Neue Regel: Alle reden wie Animateure. Normal reden kostet {s1}.|Die Animation ist beendet.',
+  'T20:{p1} verkauft {p2} eine Fake-Sonnenbrille. Kauft {p2}, {d} {p2} {s}. Sonst {d} {p1} {s}.',
+  'Alle, die fast den Rückflug verpasst haben, {D} {s}.',
+  'Eimer-Runde: Alle {D} {s1}.',
+  'Wen holt auf Malle zuerst die Polizei ab? Abstimmen! Diese Person {d} {s}.',
+  'Alle mit peinlichem Souvenir zu Hause {D} {s}.',
+  'Wer als Letztes „Sangria!“ ruft, {d} {s}. Jetzt!',
+  '{p1}, mach eine Poolparty-Ansage. Jubelt keiner, {d} {p1} {s}.',
+  'Alle, die schon am Flughafen geschlafen haben, {D} {s}.',
+  '{p1}, zeig deinen besten Tanzmove. Macht keiner mit, {d} {p1} {s}.',
+  'Alle mit Bauchtasche im Schrank {D} {s}.',
+  'C:Reserviert Poolliegen um 6 Uhr morgens.',
+  'B:Partyschlager',
+  'B:Dinge, die man im Koffer vergisst',
+  'B:Urlaubsländer',
+  'L:dein wildester Urlaub',
+  'X:Jedes „Urlaub“ kostet dich {s1}.',
+  'R:Arme hoch!',
+  'P:Sonnenbrand am ersten Tag',
+  'P:Betrunkener Tourist sucht sein Hotel',
+  'M:Bring {p2} dazu, „Malle“ zu sagen.',
+  'E:Malle mit den Eltern|Malle mit dem Ex',
+  'E:All-inclusive mit Familie|Hostel mit Fremden',
+  'V:Wer heiratet im Urlaub heimlich?',
+  'V:Wer verliert seinen Pass im Club?',
+  'V:Wer kommt mit einem Tattoo aus dem Urlaub?',
+  'N:mich im Urlaub verlaufen;am Strand eingeschlafen;mein Hotel nicht mehr gefunden',
+  'B:Cocktails',
+  'R:Prost rufen!',
+  'P:Kofferkontrolle am Flughafen',
+  'V:Wer schläft am Strand ein und wird krebsrot?',
+  'N:im Urlaub zu viel Geld ausgegeben;im Flugzeug geweint;am Pool die Liege geklaut',
+  'E:Malle im August|Ostsee im Regen',
+  'Alle, die mit Socken im Pool waren, {D} {s}.',
+  '{p1}, sing den Refrain eines Ballermann-Hits. Kein Ton? {s}.'
+ ]},
+ {id:'court',name:'Gericht',desc:'Anklage, Verteidigung, Urteil',c:'var(--b)',light:1,cards:[
+  'C:Leitet Chat-Screenshots weiter.',
+  'C:Schreibt „bin unterwegs“ unter der Dusche.',
+  'C:Liked um 3 Uhr nachts alte Fotos vom Crush.',
+  'C:Hat sich „krank“ gemeldet und war verkatert.',
+  'C:Spielt auf Partys ungefragt die eigene Playlist.',
+  'C:Postet Storys nur für eine einzige Person.',
+  'C:Ist schuld, dass der Gruppenurlaub nie stattfand.',
+  'C:Stalkt die neue Person vom Ex bis 2016.',
+  'C:Lacht über Witze, die er oder sie nicht versteht.',
+  'C:Antwortet nach drei Tagen mit „haha ja“.',
+  'C:Nutzt noch den Streaming-Account vom Ex.',
+  'C:Isst anderen die Pommes weg.',
+  'C:Hat im Lebenslauf gelogen.',
+  'C:Hat bei Gruppengeschenken nie Geld überwiesen.',
+  'C:Hört Sprachnachrichten auf doppelter Geschwindigkeit.',
+  'C:Postet Gym-Selfies ohne Training.',
+  'C:Schummelt bei Brettspielen.',
+  'C:Hat einen geheimen Zweit-Account.',
+  'C:Nimmt immer das letzte Stück.',
+  'C:Fragt „wer?“, obwohl er oder sie genau weiß, wer gemeint ist.',
+  'C:Kommt grundsätzlich 20 Minuten zu spät.',
+  'T30:Freies Gericht! {p1} klagt {p2} an. Wer verliert, {d} {s}.',
+  'Sammelklage gegen {p1}! Jeder nennt einen Vorwurf. {p1} {d} {s}.',
+  '{p1} ist Richter und entscheidet jeden Streit. Wer verliert, {d} {s1}.|{p1} legt das Amt nieder.',
+  'B:Ausreden fürs Zuspätkommen',
+  'B:Dinge, die verboten sein sollten',
+  'C:Liest Nachrichten, antwortet aber nie.',
+  'C:Erzählt Geheimnisse weiter.',
+  'C:Hat sich auf Fotos mit anderen weggeschnitten.',
+  'C:Sagt immer „ich zahl nächstes Mal“.',
+  'C:Schreibt „k“ als Antwort.',
+  'C:Macht Sprachnachrichten mit 30 Sekunden Stille am Anfang.'
+ ]},
+ {id:'sab',name:'Sabotage',desc:'Geheimaufträge',c:'var(--k)',dark:1,cards:[
+  'M:Bring {p2} dazu, „Digga“ zu sagen.',
+  'M:Sag dreimal unauffällig „Kartoffelsalat“.',
+  'M:Bring {p2} dazu, dir das eigene Handy zu geben.',
+  'M:Stimm allem zu, was {p2} sagt.',
+  'M:Erzähl eine erfundene Geschichte. Glaubt sie jemand, gewinnst du.',
+  'M:Bring die Runde dazu, über Tiere zu reden.',
+  'M:Gähne, bis zwei andere mitgähnen.',
+  'M:Bring {p2} dazu, aufzustehen.',
+  'M:Sag dreimal „Das ist so 2019“.',
+  'M:Bring jemanden dazu, nach der Uhrzeit zu fragen.',
+  'M:Mach {p2} drei Komplimente, ohne aufzufallen.',
+  'M:Lass {p2} dreimal „ja“ sagen.',
+  'M:Nenn {p2} dreimal beim falschen Namen.',
+  'M:Hol dir von jemandem ein High five.',
+  'M:Bring die Runde zum Singen.',
+  'M:Wiederhole unauffällig, was {p2} sagt.',
+  'M:Bring {p2} dazu, dir etwas anzubieten.',
+  'M:Bring zwei Leute dazu, gleichzeitig zu trinken.',
+  'T30:Verräter! Augen zu, {p1} tippt jemanden an. Falsch geraten? Alle {D} {s1}.',
+  'Augen zu! Zeigt auf die Person, der ihr kein Geheimnis anvertraut. Wer die meisten Finger hat, {d} {s}.',
+  'X:Keine Fragen beantworten! Jede Antwort kostet dich {s1}.',
+  'M:Bring {p2} dazu, über das Wetter zu reden.',
+  'M:Sag „ehrlich gesagt“ dreimal.',
+  'M:Bring jemanden dazu, dich zu umarmen.',
+  'M:Benutz unauffällig einen erfundenen Fremdwort-Begriff.',
+  'M:Lass {p2} etwas für dich buchstabieren.',
+  'M:Zitiere einen Filmsatz, ohne dass es jemand merkt.'
+ ]},
+ {id:'duo',name:'Zu zweit',desc:'Für 2 bis 4 Leute',c:'#f6f06b',cards:[
+  'V:Wer ist schneller beleidigt?',
+  'V:Wer landet eher in der Ausnüchterungszelle?',
+  'V:Wer schreibt öfter dem Ex?',
+  'V:Wer hat den schlechteren Musikgeschmack?',
+  'V:Wer stirbt zuerst im Horrorfilm?',
+  'V:Wer lügt besser?',
+  'V:Wer ist fauler?',
+  'V:Wer verprasst eine Million am schnellsten?',
+  'K:Was ist das Lieblingsessen von {p2}?',
+  'K:Wovor hat {p2} am meisten Angst?',
+  'K:Welches Emoji nutzt {p2} am meisten?',
+  'K:Wer ist der Promi-Crush von {p2}?',
+  'K:Was macht {p2} mit 1.000 € heute Nacht?',
+  'K:Wie hieß der erste Crush von {p2}?',
+  'K:Was nervt {p2} an dir am meisten?',
+  'K:Welche App öffnet {p2} morgens zuerst?',
+  'K:Was ist der Lieblingsfilm von {p2}?',
+  'K:Wie lange schläft {p2} am Wochenende?',
+  'Daumenkrieg: {p1} gegen {p2}, best of 3. Wer verliert, {d} {s}.',
+  'Armdrücken: {p1} gegen {p2}. Wer verliert, {d} {s}.',
+  'Blinzel-Duell: {p1} gegen {p2}. Wer zuerst blinzelt, {d} {s}.',
+  'T30:{p1}, bring {p2} zum Lachen. Klappt es, {d} {p2} {s}. Sonst {d} {p1} {s}.',
+  '{p1}, mach {p2} nach. Unter 5 von 10? {p1} {d} {s}.',
+  'Komplimente-Duell! Wer zuerst keins mehr findet, {d} {s}.',
+  '{p1}, dein erster Eindruck von {p2}? Lügen kostet {s}.',
+  'R:Klatschen!',
+  'R:Auf den anderen zeigen!',
+  'B:Dinge, die ihr zusammen erlebt habt',
+  'B:Filme',
+  'E:Eine Woche Insel mit {p2}|eine Woche ohne Handy',
+  'E:Gemeinsamer Urlaub|gemeinsames Tattoo',
+  'N:über jemanden gelästert, den {p2} mag;{p2} etwas verschwiegen;ein Geschenk von {p2} gehasst',
+  'L:dein letztes Jahr',
+  'M:Bring {p2} dazu, dir etwas zu holen.',
+  'X:Jedes „ich“ kostet dich {s1}.',
+  'V:Wer wäre der bessere Bösewicht?',
+  'V:Wer ruft eher die Eltern um Hilfe?',
+  'K:Was isst {p2} am liebsten nachts?',
+  'K:Was ist der größte Traum von {p2}?',
+  'K:Welchen Song singt {p2} unter der Dusche?',
+  'E:Zusammen auf Weltreise|zusammen ein Café eröffnen',
+  'R:Nase berühren!',
+  'N:{p2} angelogen, um früher zu gehen;über {p2} gelacht, als {p2} es nicht sah;Fotos von {p2} heimlich gespeichert'
+ ]},
+ {id:'night',name:'Nach Mitternacht',desc:'Spicy Fragen und Spiele',c:'#8b1e3f',light:1,pro:1,spicy:1,cards:[
+  'Q:{p1}, wen hier findest du am attraktivsten?',
+  'Q:{p1}, dein mutigster Flirt?',
+  'Q:{p1}, mit wie vielen Leuten hast du schon geknutscht?',
+  'Q:{p1}, dein schlimmster Kuss?',
+  'Q:{p1}, der verrückteste Ort, an dem du jemanden geküsst hast?',
+  'Q:{p1}, schon mal was mit jemandem aus diesem Freundeskreis gehabt?',
+  'Q:{p1}, dein größter Turn-off beim Date?',
+  'Q:{p1}, schon mal eine Flirt-Nachricht an die falsche Person geschickt?',
+  'Q:{p1}, wer hier ist heimlich am versautesten? Nur zeigen.',
+  'Q:{p1}, wen hier hast du schon gestalkt?',
+  'Q:{p1}, würdest du {p2} daten? Ehrlich.',
+  'Q:{p1}, welche Nachricht würdest du nie vorlesen? Grob, worum geht es?',
+  'Q:{p1}, wer hat dir zuletzt einen Korb gegeben?',
+  'Q:{p1}, was findest du an {p2} heimlich heiß?',
+  'Q:{p1}, wen hier würdest du küssen, wenn du müsstest?',
+  'Q:{p1}, dein peinlichster Flirt-Moment?',
+  'Q:{p1}, wer hat dir zuletzt Gänsehaut gemacht?',
+  'Q:{p1}, wer hier hätte bei dir die besten Chancen?',
+  'Q:{p1}, dein Typ in drei Wörtern?',
+  'Q:{p1}, wem hier gibst du deinen Handycode, und wem nie?',
+  'Q:{p1}, dein schnellster erster Kuss nach dem Kennenlernen?',
+  'Q:{p1}, wen hier würdest du deinen Eltern als Date vorstellen?',
+  'V:Wer hat die meisten Leichen im Dating-Keller?',
+  'V:Wer kommt wieder mit dem Ex zusammen?',
+  'V:Wer flirtet am schlechtesten?',
+  'V:Wer hat gerade einen heimlichen Crush?',
+  'V:Wer küsst am besten?',
+  'V:Wer schreibt nachts „Bist du wach?“',
+  'N:mit Unbekannten geknutscht;im falschen Chat geflirtet;zwei Leuten gleichzeitig geschrieben',
+  'N:aus Eifersucht jemanden geküsst;ein Date nur fürs Essen gehabt;nach dem Date geghostet',
+  'N:einen Party-Kuss bereut;den Crush eines Freundes geküsst;„Bist du wach?“ geschrieben',
+  'E:Date mit dem Ex deines besten Freundes|Date mit deinen Eltern als Zuschauer',
+  'E:Letzte 10 Fotos öffentlich|letzte 10 Chats öffentlich',
+  'E:Nie wieder knutschen|nie wieder Pizza',
+  'P:Unbeholfen flirten im Club',
+  'P:Peinlicher erster Kuss',
+  '{p1} und {p2}: 7 Sekunden Augenkontakt. Wer lacht, {d} {s}.',
+  'T30:Flirt-Battle! {p1} gegen {p2}, die Runde wählt. Wer verliert, {d} {s}.',
+  '{p1}, mach {p2} ein Kompliment wie ein Anmachspruch. Wird {p2} rot, verteilt {p1} {s}.',
+  'Alle, die einen Ex nach der Trennung geküsst haben, {D} {s}.',
+  'Alle, die gerade heimlich jemandem schreiben, {D} {s}.',
+  'Alle, die schon mal ein Date geghostet haben, {D} {s}.',
+  '{p1} darf {p2} alles fragen, {p2} muss antworten.|{p2} hat wieder Schweigerecht.',
+  'Q:{p1}, wem hier würdest du nachts um 3 schreiben?',
+  'Q:{p1}, dein heißester Traum über jemanden, den man kennt? Nur Andeutungen!',
+  'Q:{p1}, wer hier flirtet am besten?',
+  'Q:{p1}, dein letzter Crush in einem Wort?',
+  'Q:{p1}, wer hier würde dich am ehesten verführen?',
+  'V:Wer hat die meisten Nummern im Handy?',
+  'E:Ein Kuss von {p2}|ein Kuss von einem Promi deiner Wahl'
+ ]},
+ {id:'date',name:'Date Night',desc:'Spicy für Paare und Flirts',c:'#c2185b',light:1,pro:1,spicy:1,cards:[
+  'Q:{p1}, dein erster Gedanke über {p2}?',
+  'Q:{p1}, was findest du an {p2} unwiderstehlich?',
+  'Q:{p1}, wann wolltest du {p2} küssen, hast es aber nicht?',
+  'Q:{p1}, was hast du {p2} noch nie gesagt?',
+  'Q:{p1}, in welchem Outfit ist {p2} am heißesten?',
+  'Q:{p1}, das Spontanste, das du mit {p2} machen würdest?',
+  'Q:{p1}, das perfekte Date mit {p2} in drei Wörtern?',
+  'Q:{p1}, wann hat {p2} dich nervös gemacht?',
+  'Q:{p1}, wo würdest du {p2} gern mal küssen? Der Ort!',
+  'Q:{p1}, wie wickelt {p2} dich heute um den Finger?',
+  'Q:{p1}, welche Berührung von {p2} magst du am meisten?',
+  'Q:{p1}, was soll {p2} dir öfter ins Ohr flüstern?',
+  'Q:{p1}, wann ist {p2} am heißesten: morgens, mittags oder nachts?',
+  'Q:{p1}, euer heißester Moment? Ein Stichwort.',
+  'V:Wer hat zuerst Gefühle gezeigt?',
+  'V:Wer ist eifersüchtiger?',
+  'V:Wer flirtet besser?',
+  'V:Wer wird zuerst schwach?',
+  'V:Wer küsst besser?',
+  '{p1} und {p2}: 10 Sekunden Händchen halten und tief in die Augen schauen. Wer lacht, {d} {s}.',
+  'T30:{p1} flirtet mit {p2} wie beim ersten Date. Unter 7 von 10? {p1} {d} {s}.',
+  '{p1} flüstert {p2} etwas ins Ohr. Wird {p2} nicht rot, {d} {p1} {s}.',
+  'T10:{p1} und {p2} küssen sich zehn Sekunden. Wer zuerst aufhört, {d} {s}.',
+  'E:Romantisch in Paris|wild auf Malle',
+  'E:Händchen halten in der Stadt|Kuss im Aufzug',
+  'N:beim Küssen an jemand anderen gedacht;mein Date vorher gegoogelt;die Freunde meines Dates gestalkt',
+  'P:Unser erstes Date',
+  '{p1} lächelt, wann immer {p2} hinschaut. Sonst {d} {p1} {s1}.|{p1} darf wieder ernst gucken.'
+ ]},
+ {id:'flags',name:'Red Flags',desc:'Dating-Abgründe',c:'var(--r)',light:1,pro:1,spicy:1,cards:[
+  'F:Hat noch alle Pärchenfotos mit dem Ex online.',
+  'F:Schickt nur Sprachnachrichten über 4 Minuten.',
+  'F:Teilt den Live-Standort mit dem Ex.',
+  'F:Nennt alle Exes „verrückt“.',
+  'F:Schickt nach dem Date eine Rechnung.',
+  'F:Will nach drei Dates in den Familienchat.',
+  'F:Liked nachts Bikini-Fotos von Fremden.',
+  'F:Sagt „Ich bin nicht wie die anderen“.',
+  'F:Hat den Namen vom Ex tätowiert.',
+  'F:Hat mit 28 noch nie gekocht.',
+  'F:Speichert den Partner als „Kollege Jens“.',
+  'F:Ruft dreimal am Tag Mama an.',
+  'F:Hat 4.000 ungelesene Mails.',
+  'F:Postet Pärchenfotos nach einer Woche.',
+  'F:Bestellt für dich, ohne zu fragen.',
+  'F:Ist mit allen Exes „noch gut befreundet“.',
+  'F:Schreibt „Gute Nacht“ an fünf Leute.',
+  'F:Checkt beim Date andere Dating-Apps.',
+  '{p1}, wer hier hat die größte Red Flag? Die Person verteidigt sich oder {d} {s}.',
+  '{p1}, deine größte Red Flag? Nicht überzeugend? {p1} {d} {s}.',
+  'Alle mit Situationship länger als jede Beziehung {D} {s}.',
+  '{p1}, zeig dein Dating-Profil. Keins? {p2} beschreibt es.',
+  'Meiste Matches, wenigste Dates? Abstimmen! Diese Person {d} {s}.',
+  'E:Date redet nur vom Ex|Date kaut mit offenem Mund',
+  'N:nur wegen der Fotos gematcht;ein Date aus Faulheit abgesagt;für Gratis-Drinks geflirtet',
+  'V:Wer hat die schlimmste Dating-Geschichte?',
+  'L:deine Dates',
+  'X:Jedes „Ex“ kostet dich {s1}.'
+ ]},
+ {id:'ex',name:'Ex-Akte',desc:'Fragen, die wehtun',c:'var(--p)',pro:1,spicy:1,truth:1,cards:[
+  '{p1}, von 1 bis 10: Wie sehr willst du deinem Ex schreiben?',
+  '{p1}, der dümmste Grund, aus dem du Schluss gemacht hast?',
+  '{p1}, wer hier passt am besten zu deinem Ex?',
+  '{p1}, was hast du vom Ex nie zurückgegeben?',
+  '{p1}, schon mal an den Ex von jemandem hier gedacht?',
+  '{p1}, wann hast du deinem Ex zuletzt geschrieben?',
+  '{p1}, das Peinlichste, das du für einen Crush getan hast?',
+  '{p1}, wer hier hat einen heimlichen Crush in der Runde?',
+  '{p1}, deine schlimmste Date-Absage?',
+  '{p1}, wen nimmst du als Fake-Date zur Hochzeit deines Ex mit?',
+  '{p1}, welcher Song erinnert dich an jemanden, den du vergessen willst?',
+  '{p1}, zitier die letzte Nachricht mit deinem Ex.',
+  '{p1}, wen hier würdest du küssen, wenn du müsstest?',
+  '{p1}, dein peinlichster Crush?',
+  '{p1}, deinen Ex gestalkt, während du vergeben warst?',
+  '{p1}, wer war besser: dein erster Kuss oder dein letzter?',
+  '{p1}, was hast du deinem Ex nie erzählt?',
+  '{p1}, schon mal Fotos der neuen Person vom Ex gelikt?',
+  '{p1}, wer hier würde mit deinem Ex eine Fake-Beziehung starten?',
+  '{p1}, was vermisst du am Ex?',
+  '{p1}, schon mal betrunken den Ex angerufen?',
+  '{p1}, wer hat Schluss gemacht, du oder dein Ex?',
+  '{p1}, dein Ex in drei Wörtern?',
+  '{p1}, folgst du der neuen Person deines Ex?',
+  '{p1}, würdest du einen Ex von {p2} daten?',
+  '{p1}, wie lange hat dein längstes Comeback mit dem Ex gehalten?',
+  'L:deine Exes',
+  '{p1}, was war dein schlimmster Trennungssatz?',
+  '{p1}, wie viele Exes hast du blockiert?',
+  '{p1}, welcher Ex hat dir am meisten wehgetan? Nur Initialen.'
+ ]},
+ {id:'wg',name:'WG-Hölle',desc:'Putzplan, Kühlschrank, Drama',c:'#b9a7ff',pro:1,cards:[
+  'Alle, die Essen von Mitbewohnern geklaut haben, {D} {s}.',
+  'Ekligster Kühlschrank? Abstimmen! Diese Person {d} {s}.',
+  '{p1}, lies die letzte Nachricht aus deinem WG- oder Familienchat vor. Weigern kostet {s}.',
+  '{p1} ist Hausmeister. Wer etwas liegen lässt, {d} {s1}.|{p1} kündigt den Job.',
+  'Alle mit passiv-aggressivem Kühlschrank-Zettel {D} {s}.',
+  'Wer fliegt zuerst aus jeder WG? Abstimmen! Diese Person {d} {s}.',
+  'Alle, die Geschirr drei Tage „einweichen“ lassen, {D} {s}.',
+  'T20:{p1} und {p2} verhandeln den Putzplan. Wer den Müll machen muss, {d} {s}.',
+  'Alle, die sich vor Mitbewohnern versteckt haben, {D} {s}.',
+  'Alle, die fremdes Duschgel benutzt haben, {D} {s}.',
+  'Wer zuletzt den Müll rausgebracht hat, verteilt {s}.',
+  'C:Hat den Putzplan seit Wochen nicht angeschaut.',
+  'C:Duscht 40 Minuten, danach ist das Wasser kalt.',
+  'C:Hat Besuch, der seit drei Wochen „nur kurz“ da ist.',
+  'C:Isst den Joghurt anderer Leute.',
+  'C:Hört nachts um 3 laut Musik.',
+  'B:Dinge, die in einer WG-Spüle liegen',
+  'B:Dinge, die im WG-Kühlschrank vergammeln',
+  'V:Wer wäre der schlimmste Mitbewohner?',
+  'E:Mit dem Ex wohnen|mit dem Chef wohnen',
+  'P:Mitbewohner merkt, dass sein Essen weg ist',
+  'R:Alle aufstehen!',
+  'M:Bring {p2} dazu, übers Putzen zu reden.',
+  'L:deine schlimmste Wohnsituation',
+  'X:Jede Beschwerde kostet dich {s1}.'
+ ]},
+ {id:'de',name:'Typisch Deutsch',desc:'Mülltrennung, Bahn, Spießer',c:'var(--w)',pro:1,cards:[
+  'Alle, die schon jemanden wegen Mülltrennung angemeckert haben, {D} {s}.',
+  'Wer hat einen Zettel im Hausflur aufgehängt? Zitat bitte, dann {d} die Person {s}.',
+  'Längste Bahn-Verspätung? Der Sieger verteilt {s}.',
+  '{p1}, sag dreimal schnell „Streichholzschächtelchen“. Jeder Fehler kostet {s1}.',
+  'Jeder Satz beginnt mit „Ja, aber“. Sonst {s1}.|Schluss mit „Ja, aber“.',
+  'Alle, die nachts an einer leeren Ampel gewartet haben, {D} {s}.',
+  'Alle mit Lieblingssorte Mineralwasser {D} {s}.',
+  'T15:{p1}, meckere 15 Sekunden wie ein echter Deutscher. Lacht keiner, {d} {p1} {s}.',
+  'Sonntagsruhe: Bis zur nächsten Karte nur flüstern. Wer laut wird, {d} {s1}.',
+  'Alle mit Ordner „Wichtige Unterlagen“ {D} {s}.',
+  'Wer gerade die meisten Pfandflaschen zu Hause hat, {d} {s}.',
+  'T20:Behörde: {p1} ist das Amt, {p2} braucht einen Stempel. Wer zuerst lacht, {d} {s}.',
+  'Alle, die Socken in Sandalen bequem finden, {D} {s}.',
+  '{p1}, verteidige Handtücher auf Poolliegen. Überzeugt es nicht, {d} {p1} {s}.',
+  'Alle mit Brotdose im Rucksack {D} {s}.',
+  'Wer schon mal „Wir sind hier nicht bei Wünsch dir was“ gesagt hat, {d} {s}.',
+  'B:Dinge, die Deutsche im Urlaub dabeihaben',
+  'B:Deutsche Wörter mit ü',
+  'P:Deutscher Tourist am Buffet',
+  'P:Bahn-Durchsage bei 90 Minuten Verspätung',
+  'V:Wer wird eher Vereinsvorsitzender?',
+  'V:Wer klebt eher einen Zettel an ein Falschparker-Auto?',
+  'E:Sonntags Rasen mähen|Sonntags den Nachbarn anzeigen'
+ ]}
+];
+const GROUP=/meisten Finger|Minderheit|bstimm|Paranoia|Alibi|Stille Post|Verräter|Gruppenvoting|Sammelklage|Zeigt alle|Zeigt auf drei|Person aus der Runde|Kopf oder Zahl|Ein-Wort-Geschichte|Zählrunde|alle schließen die Augen/i;
+const WATER='Wasserpause!\nAlle trinken ein Glas Wasser.';
+const WHEEL=[
+ ['Alle','Alle {D} {s}.'],
+ ['Verteilen','{p1} verteilt {s}.'],
+ ['Pech','{p1} {d} {s}.'],
+ ['Immun','{p1} ist die nächsten fünf Karten immun.'],
+ ['Tauschen','{p1} und {p2} tauschen die Plätze.'],
+ ['Regel weg','{p1} darf eine aktive Regel oder einen Fluch sofort löschen.'],
+ ['Niete','Niete. Nichts passiert. Langweilig.'],
+ ['Doppelt','{p1} und {p2} {D} beide {s}.']
+];
+
+/* ---------- Zustand ---------- */
+const $=i=>document.getElementById(i);
+const KEY='ehrenlos.v1';
+let S={screen:'home',players:[],packs:['warm','all','malle','court','sab'],nonalc:false,len:45,pro:false,deck:[],i:0,rev:false,step:0,rx:'idle',cd:false,bomb:'idle',wres:null,wrot:0,booms:0,mvp:null};
+const save=()=>{try{const {players,packs,nonalc,len,pro}=S;localStorage.setItem(KEY,JSON.stringify({players,packs,nonalc,len,pro}))}catch(e){}};
+const SEEN='ehrenlos.seen';
+const getSeen=()=>{try{return new Set(JSON.parse(localStorage.getItem(SEEN))||[])}catch(e){return new Set()}};
+function markSeen(list){try{const s=getSeen();list.forEach(t=>t&&s.add(t));localStorage.setItem(SEEN,JSON.stringify([...s].slice(-1500)))}catch(e){}}
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+
+/* ---------- Kartenstapel bauen ---------- */
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickPlayers(used){
+  const order=shuffle([...S.players]).sort((a,b)=>(used[a]||0)-(used[b]||0));
+  return [order[0],order[1]];
+}
+function fill(t,ctx){
+  const na=S.nonalc;
+  return t.replace(/\{(p1|p2|d|D|s1|s)\}/g,(m,k)=>{
+    if(k==='p1')return ctx.p1; if(k==='p2')return ctx.p2;
+    if(k==='d')return na?'kassiert':'trinkt';
+    if(k==='D')return na?'kassieren':'trinken';
+    if(k==='s1')return na?'einen Strafpunkt':'einen Schluck';
+    const n=ctx.n; return n===1?(na?'einen Strafpunkt':'einen Schluck'):n+(na?' Strafpunkte':' Schlücke');
+  });
+}
+const level=at=>1+Math.floor(at/S.len*3);
+function build(){
+  const small=S.players.length<=4;
+  let pool=PACKS.filter(p=>S.packs.includes(p.id)).flatMap(p=>p.cards.map(t=>({t,p})));
+  if(small){const f=pool.filter(x=>!GROUP.test(x.t));if(f.length)pool=f}
+  const seen=getSeen();
+  let fresh=shuffle(pool.filter(x=>!seen.has(x.t))),old=shuffle(pool.filter(x=>seen.has(x.t)));
+  if(fresh.length<S.len){try{const s=[...seen].filter(t=>!pool.some(x=>x.t===t));localStorage.setItem(SEEN,JSON.stringify(s))}catch(e){}}
+  pool=fresh.concat(old);
+  const SMALLVOTE='Auf drei zeigt jeder auf sich oder '+(S.players.length===2?'den anderen':'jemand anderen')+'.\nWer die meisten Finger hat, {d} {s}.';
+  const SPLIT='\nUneinig? Alle {D} {s}.';
+  const used={},out=[],pending=[];
+  let k=0,curseUntil=-1;
+  while(out.length<S.len){
+    const at=out.length;
+    const due=pending.findIndex(e=>e.at<=at);
+    if(due>-1){out.push(pending.splice(due,1)[0].card);continue}
+    if(!S.nonalc&&at>0&&at%13===0){out.push({kind:'water',text:WATER});continue}
+    let {t,p}=pool[k++%pool.length];
+    if(t.startsWith('X:')&&curseUntil>=at)continue;
+    const [p1,p2]=pickPlayers(used);
+    used[p1]=(used[p1]||0)+1;
+    const lv=level(at);
+    const ctx={p1,p2,n:Math.min(4,lv+rnd(2))};
+    if(at%11===6){out.push({kind:'wheel',lv,ctx,who:p1,text:p1+' dreht am Glücksrad!'});k--;continue}
+    const card={kind:p.truth?'truth':'task',pack:p.id,lv,ctx,who:p1,raw:t};
+    let m=t.match(/^T(\d+):/);
+    if(m){card.timer=+m[1];t=t.slice(m[0].length)}
+    if(t.startsWith('M:')){
+      const mission=fill(t.slice(2),ctx);
+      Object.assign(card,{kind:'mission',text:'Geheimauftrag für '+p1,sub:'Nur '+p1+' schaut hin!',secret:mission});
+      pending.push({at:at+5+rnd(5),card:{kind:'reveal',pack:p.id,lv,text:'Auflösung!\n'+p1+' hatte einen Geheimauftrag:',sub:'„'+mission+'“\n\n'+fill('Geschafft? {p1} verteilt {s}.\nVersagt? {p1} {d} {s}.',{...ctx,n:Math.min(4,ctx.n+1)})}});
+    }else if(t.startsWith('C:')){
+      Object.assign(card,{kind:'court',timer:20,text:fill('{p2} klagt {p1} an:\n„',ctx)+t.slice(2)+'“',sub:fill(small?'20 Sek. Verteidigung, dann Schere, Stein, Papier.\nWer verliert, {d} {s}.':'20 Sek. Verteidigung, dann stimmt ihr ab.\nSchuldig: {p1} {d} {s}. Freispruch: {p2} {d} {s}.',ctx)});
+    }else if(t.startsWith('F:')){
+      Object.assign(card,{kind:'flag',text:'Red Flag oder Green Flag?\n„'+t.slice(2)+'“',sub:fill(small?'Auf drei: Daumen hoch oder runter.'+SPLIT:'Auf drei: Daumen hoch oder runter.\nDie Minderheit {d} {s}.',ctx)});
+    }else if(t.startsWith('B:')){
+      Object.assign(card,{kind:'bomb',who:null,topic:t.slice(2),text:'Bombe!\nThema: '+t.slice(2),sub:fill('{p1} startet. Begriff nennen, Handy weitergeben.\nWer es beim Knall hält, {d} {s}.',{...ctx,n:Math.min(4,ctx.n+1)})});
+    }else if(t.startsWith('L:')){
+      Object.assign(card,{kind:'lie',text:'Lügendetektor!\n'+p1+': zwei Wahrheiten, eine Lüge über '+t.slice(2)+'.',sub:fill('Welche ist gelogen? Wer falsch tippt, {d} {s}.',ctx)});
+    }else if(t.startsWith('V:')){
+      Object.assign(card,{kind:'vote',who:null,text:fill(t.slice(2),ctx),sub:fill(small?SMALLVOTE:'Auf drei zeigen alle auf jemanden.\nWer die meisten Finger hat, {d} {s}.',ctx)});
+    }else if(t.startsWith('R:')){
+      const act=fill(t.slice(2),ctx);
+      Object.assign(card,{kind:'react',who:null,action:act,text:'Reaktionstest!',sub:fill('Handy in die Mitte. Bei JETZT: '+act+'\nWer zu spät oder zu früh ist, {d} {s}.',ctx)});
+    }else if(t.startsWith('P:')){
+      Object.assign(card,{kind:'mime',timer:45,text:'Pantomime!\nNur '+p1+' schaut hin.',sub:'Alle anderen: wegschauen!',secret:t.slice(2),after:fill('Ohne Worte darstellen! Wer es errät, verteilt {s}.\nKeiner errät es? {p1} {d} {s}.',ctx)});
+    }else if(t.startsWith('N:')){
+      Object.assign(card,{kind:'nhie',who:null,items:fill(t.slice(2),ctx).split(';'),text:'Ich hab noch nie …',sub:fill('Schon getan? {d} {s1}. Tippen für die nächste.',ctx)});
+    }else if(t.startsWith('E:')){
+      const [x,y]=t.slice(2).split('|');
+      Object.assign(card,{kind:'either',who:null,text:fill(x,ctx)+'\n– oder –\n'+fill(y,ctx),sub:fill(small?'Auf drei: links oder rechts zeigen.'+SPLIT:'Auf drei: links oder rechts zeigen.\nDie Minderheit {d} {s}.',ctx)});
+    }else if(t.startsWith('K:')){
+      Object.assign(card,{kind:'know',text:'Wie gut kennst du '+p2+'?\n'+fill(t.slice(2),ctx),sub:fill('{p2} flüstert die Antwort jemandem zu, {p1} rät.\nFalsch? {p1} {d} {s}. Richtig? {p2} {d} {s}.',ctx)});
+    }else if(t.startsWith('Q:')){
+      Object.assign(card,{kind:'truth',text:fill(t.slice(2),ctx),sub:fill('Keine Antwort? Dann {d} {p1} {s}.',ctx)});
+    }else if(t.startsWith('X:')){
+      const curse=fill(t.slice(2),{...ctx,n:1});
+      const j1=at+6+rnd(4),j2=j1+6+rnd(4);
+      Object.assign(card,{kind:'curse',text:p1+' ist verflucht!',sub:'„'+curse+'“'});
+      pending.push({at:j1,card:{kind:'jump',who:p2,text:'Der Fluch springt!\n'+p1+' → '+p2,sub:'„'+curse+'“\nDas gilt jetzt für '+p2+'.'}});
+      pending.push({at:j2,card:{kind:'end',text:'Der Fluch ist gebrochen.\n'+p2+' ist frei.'}});
+      curseUntil=j2;
+    }else{
+      const [main,end]=t.split('|');
+      card.text=fill(main,ctx);
+      if(end){card.kind='rule';pending.push({at:at+6+rnd(7),card:{kind:'end',text:fill(end,ctx)}})}
+      if(p.truth)card.sub=fill('Keine Antwort? Dann {d} {p1} {s}.',ctx);
+    }
+    out.push(card);
+  }
+  return out;
+}
+
+/* ---------- Ton (Bombe) ---------- */
+let ac;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){ac=null}return ac}
+function beep(f,d,v){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.value=v||.08;g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+function bang(){
+  const a=audio();if(!a)return;
+  const len=a.sampleRate*1.2,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  const src=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();
+  f.type='lowpass';f.frequency.value=900;g.gain.value=.9;
+  src.buffer=buf;src.connect(f).connect(g).connect(a.destination);src.start();
+  beep(60,.9,.5);
+}
+
+/* ---------- Anzeige ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STYLE={
+  rule:{c:'var(--o)',fg:'#121014',l:'Neue Regel'},
+  end:{c:'var(--o)',fg:'#121014',l:'Vorbei'},
+  water:{c:'var(--w)',fg:'#121014',l:'Pause'},
+  mission:{c:'var(--k)',fg:'var(--t)',l:'Geheimauftrag'},
+  reveal:{c:'var(--t)',fg:'#121014',l:'Auflösung'},
+  court:{c:'var(--b)',fg:'#fff',l:'Gericht'},
+  flag:{c:'var(--r)',fg:'#fff',l:'Red Flag?'},
+  bomb:{c:'#1c0b0d',fg:'var(--r)',l:'Bombe'},
+  boom:{c:'var(--r)',fg:'#fff',l:'BOOM'},
+  lie:{c:'#c9f0ff',fg:'#121014',l:'Lügendetektor'},
+  curse:{c:'#2b0f3a',fg:'#e6c8ff',l:'Fluch'},
+  jump:{c:'#2b0f3a',fg:'#e6c8ff',l:'Fluch'},
+  wheel:{c:'var(--y)',fg:'#121014',l:'Glücksrad'},
+  vote:{c:'#00e0ff',fg:'#121014',l:'Wer würde eher?'},
+  know:{c:'#e0d4ff',fg:'#121014',l:'Wie gut kennst du mich?'},
+  react:{c:'var(--k)',fg:'#fff8ef',l:'Reaktionstest'},
+  fake:{c:'var(--o)',fg:'#121014',l:'Reaktionstest'},
+  go:{c:'var(--y)',fg:'#121014',l:'JETZT!'},
+  mime:{c:'var(--k)',fg:'var(--y)',l:'Pantomime'},
+  nhie:{c:'#ffd6a5',fg:'#121014',l:'Ich hab noch nie'},
+  either:{c:'#ffb3c7',fg:'#121014',l:'Entweder oder'}
+};
+const LV=['','Stufe 1: harmlos','Stufe 2: frech','Stufe 3: ehrenlos'];
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
+function setTheme(c){document.querySelector('meta[name=theme-color]').content=c}
+function show(name){
+  stopAll();
+  for(const id of ['home','play','end'])$(id).hidden=id!==name;
+  S.screen=name;
+  if(name!=='play')setTheme('#121014');
+  if(name==='home')renderHome();
+  if(name==='play')renderCard();
+  if(name==='end')renderEnd();
+  window.scrollTo(0,0);
+}
+function renderHome(){
+  $('chips').innerHTML=S.players.length
+    ?S.players.map((p,i)=>`<span class="chip">${esc(p)}<button data-rm="${i}" aria-label="${esc(p)} entfernen">×</button></span>`).join('')
+    :'<p class="empty">Mindestens zwei Namen eintragen.</p>';
+  $('packs').innerHTML=PACKS.map(p=>{
+    const on=S.packs.includes(p.id),locked=p.pro&&!S.pro;
+    const tag=locked?'<span class="tag">PRO</span>':on?'<span class="check">✓</span>':'';
+    return `<button class="pack ${on?'on':''} ${p.light?'light':''} ${p.dark?'dark':''}" style="--c:${p.c}" data-pack="${p.id}" aria-pressed="${on}">
+      ${tag}<b>${p.name}</b><i>${p.desc}${p.spicy?' · spicy':''} · ${p.cards.length} Karten</i></button>`}).join('');
+  const sn=$('smallNote');sn.hidden=S.players.length<2||S.players.length>4;
+  sn.textContent='Kleine Runde: Gruppenabstimmungen werden für '+S.players.length+' Leute angepasst, Karten für große Gruppen fliegen raus. Tipp: Pack „Zu zweit“'+(S.pro?' oder „Date Night“':'')+'.';
+  $('nonalc').checked=S.nonalc;
+  $('len').innerHTML=[30,45,70].map(n=>`<button data-len="${n}" class="${S.len===n?'on':''}" aria-pressed="${S.len===n}">${n}</button>`).join('');
+  $('start').disabled=!(S.players.length>=2&&S.packs.length);
+  $('start').textContent=S.players.length<2?'Noch '+(2-S.players.length)+(S.players.length?' Name fehlt':' Namen fehlen'):!S.packs.length?'Pack wählen':"Los geht's";
+}
+function drawWheel(){
+  $('disk').innerHTML=WHEEL.map((w,i)=>`<span class="${i%2?'':'inv'}" style="transform:rotate(${i*45+22.5-90}deg)">${i>=4?`<em style="display:inline-block;font-style:normal;transform:rotate(180deg)">${w[0]}</em>`:w[0]}</span>`).join('');
+}
+function renderCard(){
+  const c=S.deck[S.i];if(!c)return;
+  const pack=PACKS.find(p=>p.id===c.pack);
+  const kind=c.kind==='bomb'&&S.bomb==='boom'?'boom':c.kind==='react'&&S.rx!=='idle'?(S.rx==='go'?'go':S.rx==='fake'?'fake':'react'):c.kind;
+  const st=STYLE[kind]||{c:pack.c,fg:pack.light?'#fff':pack.dark?'var(--t)':'#121014',l:pack.name};
+  const el=$('play');
+  el.classList.remove('tick','flash');
+  el.style.setProperty('--c',st.c);el.style.setProperty('--fg',st.fg);
+  setTheme(getComputedStyle(el).backgroundColor);
+  $('lbl').textContent=st.l;
+  $('cnt').textContent=(S.i+1)+'/'+S.deck.length;
+  $('progBar').style.width=((S.i+1)/S.deck.length*100)+'%';
+  const secret=(c.kind==='mission'||c.kind==='mime')&&S.rev;
+  let txt=secret?c.secret:c.text,sub=secret?(c.kind==='mime'?c.after:'Merken, weitertippen, Handy zurückgeben.'):(c.sub||'');
+  if(c.kind==='nhie'){txt='Ich hab noch nie …\n'+c.items.slice(0,S.step+1).map(x=>'… '+x).join('\n')}
+  if(kind==='react'&&S.rx==='wait'){txt='Wartet …';sub='Noch nicht bewegen!'}
+  if(kind==='fake'){txt='JE… nein, doch nicht!';sub='Wer sich bewegt hat: zu früh!'}
+  if(kind==='go'){txt='JETZT!\n'+c.action;sub=''}
+  if(kind==='boom'){txt='BOOM!';sub=fill('Wer das Handy gerade hält, {d} {s}.',{...c.ctx,n:Math.min(4,c.ctx.n+1)})}
+  if(c.kind==='wheel'&&S.wres!=null)sub=fill(WHEEL[S.wres][1],c.ctx);
+  $('txt').textContent=txt;$('txt').classList.toggle('boomtxt',kind==='boom'||kind==='go');
+  $('sub').textContent=sub;
+  $('wheel').hidden=c.kind!=='wheel';
+  if(c.kind==='wheel'){const d=$('disk');d.style.transition='none';d.style.transform=`rotate(${S.wrot}deg)`;void d.offsetWidth;d.style.transition=''}
+  const a=$('act');
+  let label='';
+  if(c.kind==='mission'&&!S.rev)label='Auftrag aufdecken';
+  else if(c.kind==='mime'&&!S.rev)label='Begriff aufdecken';
+  else if(c.kind==='vote'&&!S.cd)label='3, 2, 1 …';
+  else if(c.kind==='react'&&S.rx==='idle')label='Test starten';
+  else if(c.kind==='bomb'&&S.bomb==='idle')label='Bombe scharf machen';
+  else if(c.kind==='wheel'&&S.wres==null)label='Rad drehen';
+  else if(c.timer)label='Timer starten · '+c.timer+' s';
+  a.hidden=!label;a.textContent=label;a.disabled=false;
+  $('hint').textContent=(c.kind==='mission'||c.kind==='mime')&&!S.rev?'Nur '+c.ctx.p1+' schaut hin'
+    :c.kind==='nhie'&&S.step<c.items.length-1?'Tippen für die nächste Aussage'
+    :c.kind==='react'&&S.rx==='wait'?'Gleich …'
+    :c.kind==='bomb'&&S.bomb==='idle'?'Handy reihum weitergeben'
+    :LV[c.lv||1]||'Tippen für die nächste Karte';
+  $('back').style.visibility=S.i?'visible':'hidden';
+  const s=$('stage');s.classList.remove('pop','shake');void s.offsetWidth;s.classList.add(kind==='boom'?'shake':'pop');
+}
+
+/* Timer, Bombe, Rad */
+let tm=null,bt=null,wt=null;
+let rt=[];
+function stopAll(){rt.forEach(clearTimeout);rt=[];if(S.rx==='wait'||S.rx==='fake')S.rx='idle';clearInterval(tm);tm=null;clearTimeout(bt);bt=null;clearTimeout(wt);wt=null;$('play').classList.remove('tick');if(S.bomb==='run')S.bomb='idle'}
+function runTimer(sec){
+  if(tm)return;
+  let left=sec;const a=$('act');
+  a.textContent=left+' s';
+  tm=setInterval(()=>{
+    left--;
+    if(left>0){a.textContent=left+' s';if(left<=3)beep(880,.08);return}
+    clearInterval(tm);tm=null;a.textContent='Zeit um!';
+    beep(440,.4,.15);
+    try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}
+    const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+  },1000);
+}
+function armBomb(){
+  if(S.bomb!=='idle')return;
+  audio();
+  S.bomb='run';
+  const total=12000+rnd(26000),t0=Date.now(),el=$('play'),a=$('act');
+  a.textContent='Tickt …';a.disabled=true;
+  $('hint').textContent='Weitergeben! Schnell!';
+  el.classList.add('tick');
+  const step=()=>{
+    const p=(Date.now()-t0)/total;
+    if(p>=1){
+      bt=null;S.bomb='boom';S.booms++;
+      bang();
+      try{navigator.vibrate&&navigator.vibrate([400,100,400])}catch(e){}
+      renderCard();el.classList.add('flash');return;
+    }
+    const gap=Math.max(120,700-p*600);
+    el.style.setProperty('--sp',(gap/1000)+'s');
+    beep(p>.8?1400:1000,.03);
+    bt=setTimeout(step,gap);
+  };
+  step();
+}
+function countdown(){
+  if(S.cd||tm)return;
+  audio();
+  const seq=['3','2','1','ZEIGEN!'];let i=0;const a=$('act');a.disabled=true;
+  const tickc=()=>{a.textContent=seq[i];beep(i<3?700:1200,i<3?.1:.35,.12);
+    if(i===3){clearInterval(tm);tm=null;S.cd=true;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+      const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');return}
+    i++};
+  tickc();tm=setInterval(tickc,900);
+}
+function startReact(){
+  if(S.rx!=='idle')return;
+  audio();
+  S.rx='wait';renderCard();
+  const go=2500+rnd(5000);
+  if(Math.random()<.45){const f=800+rnd(go-2000);
+    rt.push(setTimeout(()=>{S.rx='fake';renderCard();beep(300,.2,.1)},f));
+    rt.push(setTimeout(()=>{S.rx='wait';renderCard()},f+900))}
+  rt.push(setTimeout(()=>{rt=[];S.rx='go';renderCard();beep(1300,.4,.2);
+    try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}
+    $('play').classList.add('flash')},go));
+}
+function spin(){
+  const c=S.deck[S.i];
+  if(S.wres!=null||wt)return;
+  const idx=rnd(WHEEL.length);
+  const target=S.wrot-(S.wrot%360)+360*6+(360-(idx*45+22.5));
+  S.wrot=target;
+  $('disk').style.transform=`rotate(${target}deg)`;
+  $('act').disabled=true;$('act').textContent='Dreht …';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  wt=setTimeout(()=>{wt=null;S.wres=idx;beep(660,.15,.1);renderCard()},reduce?50:3500);
+}
+function next(){
+  const c=S.deck[S.i];
+  if(!c)return;
+  if((c.kind==='mission'||c.kind==='mime')&&!S.rev){S.rev=true;renderCard();return}
+  if(c.kind==='nhie'&&S.step<c.items.length-1){S.step++;renderCard();return}
+  if(c.kind==='react'&&S.rx!=='go'){if(S.rx==='idle')startReact();return}
+  if(c.kind==='bomb'){if(S.bomb==='idle'){armBomb();return}if(S.bomb==='run')return}
+  if(c.kind==='wheel'&&S.wres==null){spin();return}
+  stopAll();reset();markSeen([c.raw]);
+  if(S.i<S.deck.length-1){S.i++;renderCard();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+  else show('end');
+}
+function reset(){S.rev=false;S.bomb='idle';S.wres=null;S.step=0;S.rx='idle';S.cd=false}
+function prev(){if(S.i>0&&S.bomb!=='run'&&!wt){stopAll();S.i--;reset();renderCard()}}
+function startGame(){window.__track&&__track('spiel-start');S.deck=build();S.i=0;reset();S.booms=0;S.mvp=null;show('play')}
+
+/* ---------- Awards ---------- */
+function top(cards,f){
+  const m={};for(const c of cards){const w=f(c);if(w)m[w]=(m[w]||0)+1}
+  return Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+}
+function renderEnd(){window.__track&&(__track('spiel-ende'),window.__pwaHint&&__pwaHint());
+  const played=S.deck.slice(0,S.i+1);
+  const n=k=>played.filter(c=>c.kind===k).length;
+  $('pdate').textContent=new Date().toLocaleDateString('de-DE');
+  const stats=[[played.length,'Karten'],[S.booms,S.booms===1?'Explosion':'Explosionen'],[n('rule'),n('rule')===1?'Regel':'Regeln'],[n('court'),n('court')===1?'Prozess':'Prozesse'],[n('curse'),n('curse')===1?'Fluch':'Flüche']].filter(x=>x[0]);
+  $('pstats').innerHTML=stats.map(x=>`<span>${x[0]} ${x[1]}</span>`).join('');
+  const list=[
+    ['Zielscheibe des Abends',top(played,c=>c.who),'Karten'],
+    ['Stammgast vor Gericht',top(played,c=>c.kind==='court'&&c.who),'× angeklagt'],
+    ['Geheimagent',top(played,c=>c.kind==='mission'&&c.who),'Aufträge'],
+    ['Verfluchteste Seele',top(played,c=>(c.kind==='curse'||c.kind==='jump')&&c.who),'× verflucht'],
+    ['Lügenbaron',top(played,c=>c.kind==='lie'&&c.who),'× gelogen'],
+    ['Kennt die anderen am besten',top(played,c=>c.kind==='know'&&c.who),'× geraten'],
+    ['Pantomime-Talent',top(played,c=>c.kind==='mime'&&c.who),'× gespielt'],
+    ['Heißester Stuhl',top(played,c=>c.pack==='night'&&c.who),'spicy Karten'],
+    ['Liebling vom Glücksrad',top(played,c=>c.kind==='wheel'&&c.who),'× gedreht']
+  ].filter(x=>x[1]);
+  $('awards').innerHTML=
+    `<div class="aw mvp"><small>Ehrenlosester Spieler des Abends</small><b>${S.mvp?esc(S.mvp):'Noch offen'}</b><em>${S.mvp?'per Abstimmung':'unten abstimmen'}</em></div>`+
+    list.map(([t,[who,c],u])=>`<div class="aw"><small>${t}</small><b>${esc(who)}</b><em>${c} ${u}</em></div>`).join('');
+  $('vote').innerHTML=S.players.map((p,i)=>`<button data-v="${i}" class="${S.mvp===p?'on':''}" aria-pressed="${S.mvp===p}">${esc(p)}</button>`).join('');
+}
+
+/* ---------- Ereignisse ---------- */
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('name').value.trim();
+  if(v&&S.players.length<16&&!S.players.includes(v)){S.players.push(v);save();renderHome()}
+  $('name').value='';$('name').focus();
+});
+$('chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){S.players.splice(+b.dataset.rm,1);save();renderHome()}};
+$('packs').onclick=e=>{
+  const b=e.target.closest('[data-pack]');if(!b)return;
+  const p=PACKS.find(x=>x.id===b.dataset.pack);
+  if(p.pro&&!S.pro){$('pro').hidden=false;$('unlock').focus();return}
+  S.packs=S.packs.includes(p.id)?S.packs.filter(x=>x!==p.id):[...S.packs,p.id];save();renderHome();
+};
+$('nonalc').onchange=e=>{S.nonalc=e.target.checked;save()};
+$('len').onclick=e=>{const b=e.target.closest('[data-len]');if(b){S.len=+b.dataset.len;save();renderHome()}};
+$('start').onclick=startGame;
+$('unlock').onclick=()=>{S.pro=true;S.packs=[...new Set([...S.packs,...PACKS.filter(p=>p.pro).map(p=>p.id)])];save();$('pro').hidden=true;renderHome()};
+$('proClose').onclick=()=>{$('pro').hidden=true};
+$('pro').onclick=e=>{if(e.target.id==='pro')$('pro').hidden=true};
+$('play').addEventListener('click',e=>{if(e.target.closest('button'))return;next()});
+$('act').onclick=()=>{
+  const c=S.deck[S.i];
+  if((c.kind==='mission'||c.kind==='mime')&&!S.rev)next();
+  else if(c.kind==='vote')countdown();
+  else if(c.kind==='react')startReact();
+  else if(c.kind==='bomb')armBomb();
+  else if(c.kind==='wheel')spin();
+  else if(c.timer)runTimer(c.timer);
+};
+$('back').onclick=prev;
+$('quit').onclick=()=>show(S.i>=4?'end':'home');
+$('again').onclick=startGame;
+$('toHome').onclick=()=>show('home');
+$('vote').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.mvp=S.players[+b.dataset.v];renderEnd();$('poster').scrollIntoView({behavior:'smooth'})}};
+drawWheel();
+addEventListener('keydown',e=>{
+  if(!$('pro').hidden){if(e.key==='Escape')$('pro').hidden=true;return}
+  if(S.screen!=='play')return;
+  if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft')prev();
+  else if(e.key==='Escape')$('quit').click();
+});
+
+/* ---------- Start ---------- */
+function boot(hot){
+  Object.assign(S,load());
+  if(hot&&hot.screen)Object.assign(S,hot);
+  S.packs=(S.packs||[]).filter(id=>PACKS.some(p=>p.id===id));
+  if(S.bomb==='run')S.bomb='idle';
+  if(S.rx!=='go')S.rx='idle';S.step=S.step||0;
+  const scr=(S.screen==='play'&&S.deck.length)?'play':(S.screen==='end'&&S.deck.length)?'end':'home';
+  show(scr);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+<div class="pwa-foot"><a href="../">Näher – das Spiel für Paare</a> · <a href="../datenschutz.html">Datenschutz</a></div>
+<div id="pwa" role="dialog" aria-live="polite"></div>
+<script src="../config.js"></script>
+<script>
+(()=>{
+ const APP="ehrenlos", KEY='pwa.hint.'+APP;
+ const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const tiktok=/musical_ly|BytedanceWebview|TikTok|trill/i.test(ua), inApp=tiktok||/Instagram|FBAN|FBAV|Snapchat/i.test(ua);
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ // anonymous counting (GoatCounter, no cookies, no personal data); off until a code is set in config.js
+ const C=window.SITE_CONFIG||{};
+ const q=[];window.__track=n=>{const f=()=>window.goatcounter.count({path:'event/'+APP+'/'+n,title:n,event:true});window.goatcounter&&window.goatcounter.count?f():q.push(f)};
+ if(C.goatcounter){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter='https://'+C.goatcounter+'.goatcounter.com/count';
+  s.onload=()=>{const w=setInterval(()=>{if(window.goatcounter&&window.goatcounter.count){clearInterval(w);q.splice(0).forEach(f=>f())}},200)};document.head.appendChild(s)}
+ if(standalone)__track('start-vom-homescreen');else if(tiktok)__track('aus-tiktok');
+ addEventListener('appinstalled',()=>{__track('installiert');hide()});
+ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ // install hint
+ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;render()});
+ const el=document.getElementById('pwa');
+ function hide(){el.classList.remove('on')}
+ function render(force){
+  if(standalone)return;
+  const seen=+localStorage.getItem(KEY)||0;if(!force&&seen>=2)return;
+  let msg='',btn='';
+  if(inApp)msg='<b>Als App speichern:</b> Tippe oben rechts auf <b>⋯</b> und dann auf <b>„Im Browser öffnen“</b>.';
+  else if(bip){msg='<b>Als App speichern</b> – startet direkt vom Home-Bildschirm, auch offline.';btn='<button class="go">Installieren</button>'}
+  else if(/Android/.test(ua))msg='<b>Als App speichern:</b> Tippe oben rechts auf <b>⋮</b> und dann auf <b>„Zum Startbildschirm hinzufügen“</b>.';
+  else if(ios)msg='<b>Als App speichern:</b> Tippe unten auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> und dann auf <b>„Zum Home-Bildschirm“</b>.';
+  else return;
+  el.innerHTML='<img src="icons/icon-192.png" alt=""><p>'+msg+'</p>'+btn+'<button class="x" aria-label="Schließen">×</button>';
+  el.classList.add('on');
+  el.querySelector('.x').onclick=()=>{localStorage.setItem(KEY,seen+1);hide()};
+  const b=el.querySelector('.go');if(b)b.onclick=async()=>{bip.prompt();const r=await bip.userChoice;__track(r.outcome==='accepted'?'installiert':'install-abgelehnt');bip=null;hide()};
+ }
+ window.__pwaHint=()=>setTimeout(()=>render(true),900);
+ setTimeout(render,1800);
+})();
+</script>
+</body>
+</html>
